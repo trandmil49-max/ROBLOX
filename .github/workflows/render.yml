@@ -37,7 +37,7 @@ env:
   GITHUB_REPOSITORY: ${{ github.repository }}
 jobs:
   progress:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 350
     steps:
       - uses: actions/checkout@v4
@@ -51,7 +51,7 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
 
   preflight:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 30
     outputs:
       engine: ${{ steps.st.outputs.engine }}
@@ -81,7 +81,7 @@ jobs:
           retention-days: 2
 
   plan:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 60
     outputs:
       shards: ${{ steps.plan.outputs.shards }}
@@ -145,7 +145,7 @@ jobs:
   render:
     name: render (${{ matrix.shard }})
     needs: [plan, preflight]
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 340
     strategy:
       fail-fast: false
@@ -197,7 +197,7 @@ jobs:
 
   assemble:
     needs: [plan, render]
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 120
     steps:
       - name: Install ffmpeg
@@ -236,7 +236,7 @@ jobs:
   notify_failure:
     needs: [preflight, plan, render, assemble]
     if: ${{ always() && (needs.preflight.result == 'failure' || needs.plan.result == 'failure' || needs.render.result == 'failure' || needs.assemble.result == 'failure') }}
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
