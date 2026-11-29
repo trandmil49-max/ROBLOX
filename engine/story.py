@@ -147,12 +147,14 @@ def parse_chars(field):
     return out
 
 def parse_story(text):
-    lang = 'en'; cast = {}; shots = []; mode = None; last_loc = 'street@day'; last_tod = None
+    lang = 'en'; cast = {}; shots = []; mode = None; last_loc = 'street@day'; last_tod = None; cap_style = 'yellow'
     for raw in text.replace('\r', '').split('\n'):
         line = raw.strip()
         if not line or line.startswith('#'): continue
         u = line.upper()
         if u.startswith('LANG:'): lang = line.split(':', 1)[1].strip().lower()[:2]; continue
+        if u.startswith('CAPTIONS:') or u.startswith('CAPTION:'):
+            v = line.split(':', 1)[1].strip().lower(); cap_style = 'white' if v.startswith('w') else 'yellow'; continue
         if u.startswith('TITLE:') or u.startswith('DESCRIPTION:') or u.startswith('SEED:'):
             continue
         if u.startswith('CAST'): mode = 'cast'; 
@@ -190,7 +192,7 @@ def parse_story(text):
         for raw in text.splitlines()[:5]:
             if raw.strip().upper().startswith('LANG:'): hint = raw.split(':', 1)[1].strip().lower()[:2]
         return director.direct(text, hint)
-    return dict(lang=lang, cast=cast, shots=shots)
+    return dict(lang=lang, cast=cast, shots=shots, caption_style=cap_style)
 
 # ---------------- planning ----------------
 def _cam_cycle(base, n_chars, k, seed):
@@ -269,7 +271,7 @@ def build_plan(story, word_times, fps, width, height, samples, seed=1, total_aud
         if caps[k + 1]['start_f'] - caps[k]['end_f'] < int(0.25 * fps): caps[k]['end_f'] = caps[k + 1]['start_f']
         if caps[k]['end_f'] <= caps[k]['start_f']: caps[k]['end_f'] = caps[k]['start_f'] + 1
     if caps: caps[-1]['end_f'] = max(caps[-1]['end_f'], caps[-1]['start_f'] + int(0.4 * fps))
-    return dict(fps=fps, width=width, height=height, samples=samples, seed=seed, lang=story['lang'], cast=cast, shots=plan_shots, captions=caps,
+    return dict(fps=fps, width=width, height=height, samples=samples, seed=seed, lang=story['lang'], caption_style=story.get('caption_style', 'yellow'), cast=cast, shots=plan_shots, captions=caps,
                 total_frames=total, duration=total / fps, lead_in=LEAD_IN)
 
 def needed_faces(plan):

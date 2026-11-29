@@ -18,7 +18,7 @@ def window_mat(tod, lit=None):
     if lit: return M('win_lit', (255, 214, 120), 0.2, emit=2.6)
     return M('win_day', (150, 205, 245), 0.08, emit=0.15, metal=0.2)
 
-def ground(size=900, kind='grass', color=(96, 170, 78)):
+def ground(size=900, kind='grass', color=(84, 192, 64)):
     col2 = shade_c(color, 0.8)
     return plane('ground', (size / 2, size / 2), (0, 0, -0.02), M('ground', color, 0.95, kind, color2=col2, scale=0.35, bump=0.25))
 
@@ -53,7 +53,7 @@ def house(x, y, w, d, h, wall, roof, door, tod, rng, front='-y', mailbox=True, l
         B('win', (2.1, 0.22, 2.1), (wx, fy - 0.03, h * 0.55), window_mat(tod), 0.0, parent=root)
         B('winbar', (0.1, 0.25, 2.1), (wx, fy - 0.05, h * 0.55), fr, 0.0, parent=root); B('winbar2', (2.1, 0.25, 0.1), (wx, fy - 0.05, h * 0.55), fr, 0.0, parent=root)
     if lawn:
-        B('lawn', (w + 4, 6.0, 0.15), (0, fy - 3.6, 0.07), M('lawn', (96, 176, 78), 0.95, 'grass', color2=(78, 150, 62), scale=0.6, bump=0.2), 0.0, parent=root)
+        B('lawn', (w + 4, 6.0, 0.15), (0, fy - 3.6, 0.07), M('lawn', (84, 192, 64), 0.95, 'grass', color2=(70, 170, 56), scale=0.6, bump=0.12), 0.0, parent=root)
     if mailbox:
         cyl('mbpost', 0.1, 1.8, (w * 0.5 + 1.2, fy - 5.0, 0), M('post', 'brown', 0.8), root, seg=6)
         B('mbox', (0.8, 1.2, 0.7), (w * 0.5 + 1.2, fy - 5.0, 2.0), M('mbox', (210, 40, 50), 0.5), 0.1, parent=root)
@@ -68,13 +68,20 @@ def skyscraper(x, y, w, d, h, color, tod, rng):
     return root
 
 def hills(tod, rng, y=300):
-    cols = [(104, 178, 98), (88, 160, 92), (118, 188, 108)]
+    cols = [(100, 196, 84), (86, 180, 76), (116, 206, 96)]
     for i in range(7):
         x = -420 + i * 140 + rng.uniform(-30, 30)
         sphere(f'hill{i}', rng.uniform(70, 110), (x, y + rng.uniform(-30, 60), -18), M('hillm', cols[i % 3], 0.95, 'noise', color2=shade_c(cols[i % 3], 0.9), scale=0.01, bump=0.0), None, scale=(1.6, 1.0, 0.8), seg=18, rings=10)
     for i in range(10):
         x = -450 + i * 100 + rng.uniform(-20, 20); h = rng.uniform(70, 120)
         cyl(f'far{i}', 55, h, (x, y + 150, -20), M('farm', (150, 190, 225) if tod in ('day', 'indoor') else (60, 70, 120), 0.95), None, r2=4, seg=6)
+
+def skyline(tod, rng, y0=190, n=18):
+    """Distant light-blue glass towers like the TikTok Roblox city backdrops."""
+    cols = [(140, 200, 240), (120, 185, 225), (160, 215, 245), (100, 170, 215), (180, 225, 245)]
+    for i in range(n):
+        x = -270 + i * (540 / n) + rng.uniform(-8, 8)
+        skyscraper(x, y0 + rng.uniform(0, 70), rng.uniform(14, 24), rng.uniform(14, 20), rng.uniform(45, 125), rng.choice(cols), tod, rng)
 
 def scatter_trees(rng, xs, ys, count, kinds=('tree',), skip=None, scale=(0.9, 1.3)):
     for i in range(count):
@@ -93,7 +100,7 @@ def lamp_row(x0, x1, y, step, tod, rng):
 
 # ======================= exterior locations =======================
 def street(sc, tod, rng, variant=0, **kw):
-    ground(); hills(tod, rng)
+    ground(); hills(tod, rng); skyline(tod, rng, 150)
     sidewalk(-7, 7); road_x(-30, -9, tod); sidewalk(-38, -30)
     x = -150
     while x < 150:
@@ -127,7 +134,7 @@ def city(sc, tod, rng, **kw):
     return {'cam_scale': 1.0, 'indoor': False}
 
 def park(sc, tod, rng, **kw):
-    ground(); hills(tod, rng, 260)
+    ground(); hills(tod, rng, 260); skyline(tod, rng, 180)
     B('path', (400, 7, 0.1), (0, 0, 0.04), M('path', (215, 190, 150), 0.9, 'noise', scale=1.5), 0.0)
     scatter_trees(rng, (-100, 100), (14, 80), 40, ('tree', 'tree', 'pine'), None)
     scatter_trees(rng, (-100, 100), (-80, -26), 14, ('tree',), None)
@@ -171,7 +178,7 @@ def beach(sc, tod, rng, **kw):
     return {'cam_scale': 1.0, 'indoor': False}
 
 def house_ext(sc, tod, rng, **kw):
-    ground(); hills(tod, rng, 280); road_x(-34, -14, tod); sidewalk(-14, -7)
+    ground(); hills(tod, rng, 280); skyline(tod, rng, 170); road_x(-34, -14, tod); sidewalk(-14, -7)
     house(0, 20, 24, 14, 11, rng.choice(HOUSE_WALLS), rng.choice(ROOFS), rng.choice(DOORS), tod, rng)
     B('path', (4, 20, 0.12), (0, 0, 0.06), M('hp', (210, 205, 200), 0.85), 0.0)
     for x in (-32, 32):

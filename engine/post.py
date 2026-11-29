@@ -22,10 +22,10 @@ def shape_text(t, lang):
         except Exception: return t
     return t
 
-def upper(t, lang):
+def upper(t, lang):   # the references show lowercase words
     if has_arabic(t): return t
-    if lang == 'tr': t = t.replace('i', '\u0130').replace('\u0131', 'I')
-    return t.upper()
+    if lang == 'tr': t = t.replace('I', '\u0131').replace('\u0130', 'i')
+    return t.lower()
 
 def find_font(text, size):
     if has_arabic(text):
@@ -41,21 +41,23 @@ class Captions:
         self.plan = plan; self.W = plan['width']; self.H = plan['height']; self.lang = plan.get('lang', 'en')
         self.cache = {}; self.items = plan.get('captions', []); self.i = 0
         self.size = int(self.H * CAP_CAP_HEIGHT / 0.70)     # font size from cap height (Poppins cap height ~ 0.70 em)
-        self.stroke = max(3, int(self.size * 0.09))
+        self.stroke = max(3, int(self.size * 0.11)); self.emb = max(1, int(self.size * 0.03))
+        self.fill = (227, 254, 12, 255) if plan.get('caption_style', 'yellow') == 'yellow' else (255, 255, 255, 255)
     def sprite(self, text):
         if text in self.cache: return self.cache[text]
         t = shape_text(upper(text, self.lang), self.lang)
         font = find_font(t, self.size)
-        pad = self.stroke * 3
+        pad = (self.stroke + self.emb) * 3
         tmp = ImageDraw.Draw(Image.new('RGBA', (10, 10)))
-        bb = tmp.textbbox((0, 0), t, font=font, stroke_width=self.stroke)
+        bb = tmp.textbbox((0, 0), t, font=font, stroke_width=self.stroke + self.emb)
         w, h = bb[2] - bb[0] + pad * 2, bb[3] - bb[1] + pad * 2
         im = Image.new('RGBA', (w, h), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
         # soft drop shadow like the references
         sh = Image.new('RGBA', (w, h), (0, 0, 0, 0)); sd = ImageDraw.Draw(sh)
         sd.text((pad - bb[0], pad - bb[1] + self.stroke * 0.5), t, font=font, fill=(0, 0, 0, 150), stroke_width=self.stroke, stroke_fill=(0, 0, 0, 150))
         im.alpha_composite(sh.filter(__import__('PIL.ImageFilter', fromlist=['x']).GaussianBlur(self.stroke * 0.6)))
-        d.text((pad - bb[0], pad - bb[1]), t, font=font, fill=(255, 255, 255, 255), stroke_width=self.stroke, stroke_fill=(0, 0, 0, 255))
+        d.text((pad - bb[0], pad - bb[1]), t, font=font, fill=(0, 0, 0, 255), stroke_width=self.stroke + self.emb, stroke_fill=(0, 0, 0, 255))   # thick black outline
+        d.text((pad - bb[0], pad - bb[1]), t, font=font, fill=self.fill, stroke_width=self.emb, stroke_fill=self.fill)                         # slightly bolder fill
         a = np.array(im); self.cache[text] = a; return a
     def active(self, f):
         for c in self.items:

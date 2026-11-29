@@ -25,7 +25,7 @@ def detect_lang(text):
 
 def clean_script(text):
     t = re.sub(r'\[[^\]]*\]', ' ', text)                       # [music] and similar tags
-    t = re.sub(r'(?m)^\s*(LANG|TITLE|DESCRIPTION|BAŞLIK|ACIKLAMA|AÇIKLAMA)\s*:.*$', ' ', t, flags=re.I)
+    t = re.sub(r'(?m)^\s*(LANG|CAPTIONS?|TITLE|DESCRIPTION|BAŞLIK|ACIKLAMA|AÇIKLAMA)\s*:.*$', ' ', t, flags=re.I)
     t = re.sub(r'(?m)^\s*\d{1,3}\s*[.:)]\s+', ' ', t)           # numbering at line start
     t = re.sub(r'[*_#`>]+', ' ', t)
     return re.sub(r'\s+', ' ', t).strip()

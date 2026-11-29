@@ -71,6 +71,9 @@ def make_mat(name, color='grey', rough=0.55, kind='plain', color2=None, scale=1.
             ramp = _node(nt, 'ShaderNodeValToRGB', (0, 100))
             ramp.color_ramp.elements[0].position = 0.35; ramp.color_ramp.elements[1].position = 0.65
             nt.links.new(t.outputs['Fac'], ramp.inputs['Fac']); fac_out = ramp.outputs['Color']
+            if kind == 'knit':   # keep a faint woven look, no sparkle
+                kmul = _node(nt, 'ShaderNodeMath', (150, 100)); kmul.operation = 'MULTIPLY'; kmul.inputs[1].default_value = 0.3
+                nt.links.new(ramp.outputs['Color'], kmul.inputs[0]); fac_out = kmul.outputs['Value']; bump = min(bump, 0.06) if bump else 0.06
             if bump > 0 or kind in ('concrete', 'asphalt', 'knit', 'grass'):
                 bn = _node(nt, 'ShaderNodeBump', (300, -250)); bn.inputs['Strength'].default_value = bump or 0.25
                 nt.links.new(t.outputs['Fac'], bn.inputs['Height']); nt.links.new(bn.outputs['Normal'], bsdf.inputs['Normal'])

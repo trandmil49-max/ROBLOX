@@ -4,7 +4,7 @@ from mathutils import Vector
 from .core import *
 
 TOD = {  # sky top, sky horizon, sun color, sun strength, sun elevation(deg), sun azimuth(deg), world strength, exposure
-    'day':   dict(top=(70, 150, 245), hor=(190, 225, 255), sun=(255, 244, 225), sstr=3.6, elev=52, azim=-35, wstr=1.15, exp=0.0),
+    'day':   dict(top=(40, 130, 252), hor=(160, 212, 255), sun=(255, 244, 225), sstr=3.6, elev=52, azim=-35, wstr=1.15, exp=0.0),
     'dawn':  dict(top=(110, 150, 230), hor=(255, 205, 170), sun=(255, 205, 160), sstr=3.0, elev=14, azim=-50, wstr=0.95, exp=0.0),
     'dusk':  dict(top=(60, 70, 160), hor=(255, 150, 95), sun=(255, 160, 100), sstr=3.2, elev=9, azim=-55, wstr=0.8, exp=0.0),
     'night': dict(top=(14, 18, 52), hor=(46, 52, 110), sun=(150, 175, 255), sstr=0.9, elev=40, azim=-30, wstr=0.5, exp=0.2),
