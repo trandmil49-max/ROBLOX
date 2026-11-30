@@ -1,5 +1,7 @@
 name: render
 run-name: "render #${{ github.run_number }} (${{ inputs.mode }}, ${{ inputs.quality }})"
+# Town Story Engine on GitHub: prepare (voice + staging check) -> many machines draw the video in parallel -> assemble
+# (grade, captions, sound) -> download link on Telegram. All logic lives in pack/ (unpacked in every job) and gh/.
 on:
   workflow_dispatch:
     inputs:
@@ -7,8 +9,8 @@ on:
         description: Telegram chat to report to
         required: true
         type: string
-      story_b64:
-        description: Story file (base64)
+      story_file_id:
+        description: Telegram file id of story.json
         required: false
         default: ''
         type: string
@@ -41,6 +43,8 @@ jobs:
     timeout-minutes: 350
     steps:
       - uses: actions/checkout@v4
+        with:
+          sparse-checkout: bot
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -50,217 +54,124 @@ jobs:
           RUN_ID: ${{ github.run_id }}
           GITHUB_TOKEN: ${{ github.token }}
 
-  preflight:
+  prepare:
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 45
     outputs:
-      engine: ${{ steps.st.outputs.engine }}
-    steps:
-      - uses: actions/checkout@v4
-      - name: Install Blender and tools
-        run: |
-          sudo sed -i 's#https\?://security.ubuntu.com#http://azure.archive.ubuntu.com#g; s#https\?://archive.ubuntu.com#http://azure.archive.ubuntu.com#g' /etc/apt/sources.list /etc/apt/sources.list.d/* 2>/dev/null || true
-          ok=0
-          for i in 1 2 3 4 5 6; do
-            if sudo apt-get update -qq && sudo apt-get install -y -qq --fix-missing -o Acquire::Retries=5 -o Acquire::http::Timeout=30 -o Acquire::https::Timeout=30 blender xvfb libgl1-mesa-dri libglx-mesa0 libegl1 mesa-utils xauth python3-pil fonts-noto-core; then ok=1; break; fi
-            echo "apt failed (try $i), waiting 20s"; sleep 20
-          done
-          [ "$ok" = 1 ]
-          blender --version | head -1
-          (xvfb-run -a glxinfo -B 2>&1 | head -12) || true
-      - name: Blender self-test
-        id: st
-        env:
-          LIBGL_ALWAYS_SOFTWARE: '1'
-        run: python3 engine/selftest.py --out work/selftest
-      - name: Report problem
-        if: ${{ failure() }}
-        run: |
-          pip install requests -q
-          python3 bot/notify.py error "$(cat work/selftest/failure_tail.txt 2>/dev/null | tail -c 1700)"
-      - uses: actions/upload-artifact@v4
-        if: ${{ always() }}
-        with:
-          name: selftest
-          path: work/selftest
-          retention-days: 2
-
-  plan:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 60
-    outputs:
-      shards: ${{ steps.plan.outputs.shards }}
+      matrix: ${{ steps.prep.outputs.matrix }}
+      blender_skip: ${{ steps.blender.outputs.blender_skip }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Install tools
-        run: |
-          sudo sed -i 's#https\?://security.ubuntu.com#http://azure.archive.ubuntu.com#g; s#https\?://archive.ubuntu.com#http://azure.archive.ubuntu.com#g' /etc/apt/sources.list /etc/apt/sources.list.d/* 2>/dev/null || true
-          ok=0
-          for i in 1 2 3 4 5 6; do
-            if sudo apt-get update -qq && sudo apt-get install -y -qq --fix-missing -o Acquire::Retries=5 -o Acquire::http::Timeout=30 -o Acquire::https::Timeout=30 espeak-ng fonts-noto-core ffmpeg; then ok=1; break; fi
-            echo "apt failed (try $i), waiting 20s"; sleep 20
-          done
-          [ "$ok" = 1 ]
-          pip install -r requirements-plan.txt
-      - uses: actions/cache@v4
+      - name: Cache engine download
+        uses: actions/cache@v4
         with:
-          path: ~/.cache/huggingface
-          key: whisper-model-small-v1
-      - name: Get story and voice
+          path: ~/engine-cache
+          key: engine-${{ hashFiles('pack/engine.txt') }}
+      - name: Get engine and updates
+        run: bash pack/fetch_engine.sh
+      - name: Set up machine
+        run: bash gh/setup_env.sh noblender
+      - name: Newest Blender and drawing test
+        id: blender
+        run: bash gh/check_blender.sh
+      - name: Prepare voice, staging and plan
+        id: prep
+        run: python gh/prepare.py
         env:
-          STORY_B64: ${{ inputs.story_b64 }}
+          STORY_FILE_ID: ${{ inputs.story_file_id }}
           AUDIO_FILE_ID: ${{ inputs.audio_file_id }}
-          MODE: ${{ inputs.mode }}
-        run: |
-          mkdir -p work/plan
-          if [ "$MODE" = "demo" ]; then
-            cp examples/demo_story_en.txt work/story.txt
-            python3 - <<'PY'
-          import re
-          t = open('work/story.txt').read()
-          open('work/narr.txt', 'w').write(' '.join(l.split('::', 1)[1].strip() for l in t.splitlines() if '::' in l))
-          PY
-            espeak-ng -v en-us -s 150 -f work/narr.txt -w work/voice_raw.wav
-          else
-            echo "$STORY_B64" | base64 -d > work/story.txt
-            python3 -c "
-          import sys; sys.path.insert(0, 'bot')
-          import tg
-          assert tg.download('$AUDIO_FILE_ID', 'work/voice_raw'), 'could not download the voice recording'
-          "
-          fi
-          ffmpeg -v error -y -i work/voice_raw* -vn -c:a libmp3lame -b:a 192k work/plan/voice.mp3
-      - name: Plan
-        id: plan
-        env:
           QUALITY: ${{ inputs.quality }}
           MODE: ${{ inputs.mode }}
-        run: |
-          SHARDS=20; if [ "$MODE" = "demo" ]; then SHARDS=10; fi
-          python3 engine/make_plan.py --story work/story.txt --voice work/plan/voice.mp3 --out work/plan --quality "$QUALITY" --shards $SHARDS | tee work/plan.log
-          python3 - <<'PY' >> "$GITHUB_OUTPUT"
-          import json
-          p = json.load(open('work/plan/plan.json'))
-          print('shards=' + json.dumps(list(range(len(p['shards'])))))
-          PY
       - uses: actions/upload-artifact@v4
         with:
-          name: plan
-          path: work/plan
+          name: clip
+          path: bounce/clips/job
           retention-days: 2
 
   render:
-    name: render (${{ matrix.shard }})
-    needs: [plan, preflight]
+    name: render (${{ matrix.id }})
+    needs: prepare
     runs-on: ubuntu-24.04
     timeout-minutes: 340
     strategy:
-      fail-fast: false
+      fail-fast: true
       max-parallel: 20
       matrix:
-        shard: ${{ fromJson(needs.plan.outputs.shards) }}
-    env:
-      RBX_ENGINE: ${{ needs.preflight.outputs.engine }}
-      LIBGL_ALWAYS_SOFTWARE: '1'
+        include: ${{ fromJSON(needs.prepare.outputs.matrix) }}
     steps:
-      - uses: actions/checkout@v4
-      - name: Install Blender and tools
-        run: |
-          sudo sed -i 's#https\?://security.ubuntu.com#http://azure.archive.ubuntu.com#g; s#https\?://archive.ubuntu.com#http://azure.archive.ubuntu.com#g' /etc/apt/sources.list /etc/apt/sources.list.d/* 2>/dev/null || true
-          ok=0
-          for i in 1 2 3 4 5 6; do
-            if sudo apt-get update -qq && sudo apt-get install -y -qq --fix-missing -o Acquire::Retries=5 -o Acquire::http::Timeout=30 -o Acquire::https::Timeout=30 blender xvfb libgl1-mesa-dri libglx-mesa0 libegl1 xauth python3-pil python3-numpy python3-opencv ffmpeg fonts-noto-core python3-pip; then ok=1; break; fi
-            echo "apt failed (try $i), waiting 20s"; sleep 20
-          done
-          [ "$ok" = 1 ]
-          pip3 install --break-system-packages -q arabic-reshaper python-bidi || true
-          blender --version | head -1
-      - uses: actions/download-artifact@v4
-        with:
-          name: plan
-          path: work/plan
-      - name: Render chunk 1/5
-        run: python3 engine/run_shard.py --plan work/plan/plan.json --work work --index ${{ matrix.shard }} --chunk 0 --chunks 5 --faces work/plan/frames/_faces
-      - name: Render chunk 2/5
-        run: python3 engine/run_shard.py --plan work/plan/plan.json --work work --index ${{ matrix.shard }} --chunk 1 --chunks 5 --faces work/plan/frames/_faces
-      - name: Render chunk 3/5
-        run: python3 engine/run_shard.py --plan work/plan/plan.json --work work --index ${{ matrix.shard }} --chunk 2 --chunks 5 --faces work/plan/frames/_faces
-      - name: Render chunk 4/5
-        run: python3 engine/run_shard.py --plan work/plan/plan.json --work work --index ${{ matrix.shard }} --chunk 3 --chunks 5 --faces work/plan/frames/_faces
-      - name: Render chunk 5/5
-        run: python3 engine/run_shard.py --plan work/plan/plan.json --work work --index ${{ matrix.shard }} --chunk 4 --chunks 5 --faces work/plan/frames/_faces
-      - name: Join chunks
-        run: |
-          mkdir -p work/out
-          N=$(printf '%03d' ${{ matrix.shard }})
-          ls work/parts/mini_${N}_*.mp4 | sort | sed "s|^|file '$PWD/|; s|$|'|" > work/list.txt
-          ffmpeg -v error -y -f concat -safe 0 -i work/list.txt -c copy work/out/part_${N}.mp4
-      - uses: actions/upload-artifact@v4
-        with:
-          name: part-${{ matrix.shard }}
-          path: work/out/part_*.mp4
-          retention-days: 1
-      - uses: actions/upload-artifact@v4
-        if: ${{ failure() }}
-        with:
-          name: logs-${{ matrix.shard }}
-          path: work/logs
-          retention-days: 3
-
-  assemble:
-    needs: [plan, render]
-    runs-on: ubuntu-24.04
-    timeout-minutes: 120
-    steps:
-      - name: Install ffmpeg
-        run: |
-          sudo sed -i 's#https\?://security.ubuntu.com#http://azure.archive.ubuntu.com#g; s#https\?://archive.ubuntu.com#http://azure.archive.ubuntu.com#g' /etc/apt/sources.list /etc/apt/sources.list.d/* 2>/dev/null || true
-          ok=0
-          for i in 1 2 3 4 5 6; do
-            if sudo apt-get update -qq && sudo apt-get install -y -qq --fix-missing -o Acquire::Retries=5 -o Acquire::http::Timeout=30 -o Acquire::https::Timeout=30 ffmpeg; then ok=1; break; fi
-            echo "apt failed (try $i), waiting 20s"; sleep 20
-          done
-          [ "$ok" = 1 ]
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: pip install requests
+      - name: Cache engine download
+        uses: actions/cache@v4
+        with:
+          path: ~/engine-cache
+          key: engine-${{ hashFiles('pack/engine.txt') }}
+      - name: Get engine and updates
+        run: bash pack/fetch_engine.sh
+      - name: Set up machine and Blender
+        run: bash gh/setup_env.sh blender
+        env:
+          BLENDER_SKIP: ${{ needs.prepare.outputs.blender_skip }}
       - uses: actions/download-artifact@v4
         with:
-          name: plan
-          path: work/plan
+          name: clip
+          path: bounce/clips/job
+      - name: Draw
+        run: python gh/render_group.py "${{ matrix.segs }}" "${{ matrix.id }}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: segs-${{ matrix.id }}
+          path: seg_out
+          retention-days: 1
+
+  assemble:
+    needs: [prepare, render]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Cache engine download
+        uses: actions/cache@v4
+        with:
+          path: ~/engine-cache
+          key: engine-${{ hashFiles('pack/engine.txt') }}
+      - name: Get engine and updates
+        run: bash pack/fetch_engine.sh
+      - name: Set up machine
+        run: bash gh/setup_env.sh noblender
       - uses: actions/download-artifact@v4
         with:
-          pattern: part-*
-          merge-multiple: true
-          path: work/parts
-      - name: Mix audio and assemble
-        run: python3 engine/assemble.py --parts work/parts --plan work/plan/plan.json --voice work/plan/voice.mp3 --music assets/music/roblox-story-bg.mp3 --out work/final
-      - name: Publish download link
-        id: rel
+          name: clip
+          path: bounce/clips/job
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: segs-*
+          path: segdl
+      - name: Colour grade, captions, sound
+        run: python gh/assemble.py
+      - name: Publish and tell Telegram
+        run: bash gh/publish.sh
         env:
           GH_TOKEN: ${{ github.token }}
-        run: |
-          TAG="video-${{ github.run_id }}"
-          gh release create "$TAG" work/final/final.mp4 --title "Video $TAG" --notes "Rendered by run #${{ github.run_number }}. Deleted automatically after 7 days."
-          echo "link=https://github.com/${{ github.repository }}/releases/download/$TAG/final.mp4" >> "$GITHUB_OUTPUT"
-          # delete releases older than 7 days
-          gh release list --limit 100 --json tagName,createdAt -q '.[] | select(.tagName|startswith("video-")) | select((now - (.createdAt|fromdateiso8601)) > 604800) | .tagName' | while read t; do gh release delete "$t" --cleanup-tag -y || true; done
-      - name: Send to Telegram
-        env:
-          RELEASE_LINK: ${{ steps.rel.outputs.link }}
-        run: python3 bot/finish.py work/final
+          GITHUB_RUN_NUMBER: ${{ github.run_number }}
+          GITHUB_RUN_ID: ${{ github.run_id }}
 
   notify_failure:
-    needs: [preflight, plan, render, assemble]
-    if: ${{ always() && (needs.preflight.result == 'failure' || needs.plan.result == 'failure' || needs.render.result == 'failure' || needs.assemble.result == 'failure') }}
+    needs: [prepare, render, assemble]
+    if: ${{ always() && (needs.prepare.result == 'failure' || needs.render.result == 'failure' || needs.assemble.result == 'failure') }}
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
+        with:
+          sparse-checkout: bot
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
