@@ -21,6 +21,8 @@ def token_note():
     return f'\n\n<i>🔑 GitHub token bitiş: {d.strftime("%d.%m.%Y")} ({left} gün kaldı)</i>'
 
 def call(method, **params):
+    if not TOKEN:
+        print('[no telegram token] would call', method, str(params)[:120]); return None
     for _ in range(3):
         try:
             r = requests.post(f'{API}/{method}', json=params, timeout=40)
@@ -54,6 +56,7 @@ def download(file_id, dest):
     return dest
 
 def send_video(chat_id, path, caption='', duration=None, width=None, height=None):
+    if not TOKEN: return False
     caption = (caption + token_note())[:1000]
     with open(path, 'rb') as f:
         data = dict(chat_id=chat_id, caption=caption, parse_mode='HTML', supports_streaming='true')

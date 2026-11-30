@@ -1,16 +1,12 @@
-# Third-party notices
+# Notice
 
-This project is proprietary (see LICENSE). It uses the following third-party components, which keep their own licences:
+This repository runs the **Town Story Engine** (https://github.com/CocajolaOffical/town-story-engine, MIT licence,
+copyright (c) 2026 Town Story Engine contributors) on GitHub Actions. The engine is downloaded from that repository
+at the exact commit written in `pack/engine.txt`; the files in `pack/update-*.tar.gz` and `gh/` are our additions and
+small changes (sharded rendering, Telegram bot, 80/20 voice-music mix). The MIT licence text is in `LICENSE`.
 
-| Component | Use | Licence |
-|---|---|---|
-| Poppins Bold (Indian Type Foundry) | subtitle font, bundled in `assets/fonts/` | SIL Open Font License 1.1 |
-| Blender (installed on the build machine, not redistributed here) | 3D rendering | GPL-3.0 |
-| FFmpeg (installed on the build machine) | video/audio processing | LGPL/GPL |
-| faster-whisper / CTranslate2 / Whisper models | speech recognition for subtitle timing | MIT |
-| OpenCV, Pillow, NumPy, Requests | image processing, HTTP | Apache-2.0 / HPND / BSD |
-| arabic-reshaper, python-bidi | Arabic subtitle shaping | MIT / LGPL |
-| Noto Sans Arabic (installed on the build machine) | Arabic subtitle font | SIL OFL 1.1 |
-
-`assets/music/roblox-story-bg.mp3` is background music supplied by the repository owner.
-The 3D characters, faces, props and locations are generated procedurally by this repository's own code; no Roblox assets are included.
+Third-party assets bundled with the engine keep their own terms: Roblox avatar items and models belong to Roblox and
+their creators (use them under Roblox's terms); sound effects are from Kenney (CC0) and BigSoundBank (free, do not
+resell the raw sounds); ground textures are ambientCG (CC0); fonts Fredoka and Montserrat are SIL Open Font
+Licence. Not affiliated with Roblox. The background music `assets/music/roblox-story-bg.mp3` is supplied by the
+repository owner.

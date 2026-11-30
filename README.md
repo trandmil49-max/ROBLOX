@@ -1,38 +1,17 @@
-# Roblox Story Video Factory
+# Roblox video bot
 
-Telegram bot + GitHub Actions + Blender pipeline that turns a **plain narration script** (or a tagged story file) and a **voice recording** into a vertical
-1080x1920, 60 fps, silent-picture-plus-voice-and-music Roblox-style video.
+Telegram'dan MP3 + `story.json` gönder, GitHub'da çizilen 1080p dikey video geri gelsin.
 
-```
-Claude chat ──► plain narration script + title + description
-You ─────────► voice recording (MP3)
-Telegram ────► send the MP3 and the script (pasted text or .txt), any order
-GitHub ──────► plan ─► 20 parallel Blender renders ─► assemble ─► video back to Telegram
-```
+**Nasıl çalışır:** `cron-job.org` her 2 dakikada `poll` iş akışını uyandırır, bot Telegram'ı dinler. MP3 ve
+`story.json` gelince `render` başlar: ses kelimelere hizalanır, video en fazla 20 makineye bölünüp paralel çizilir
+(her zaman en son Blender sürümüyle), sonra renk, tek kelimelik altyazı ve ses (%80 ses, %20 müzik, efekt yok) eklenir.
 
-* Picture is silent (no sound effects). Audio = your voice at 80 % + `assets/music/roblox-story-bg.mp3` at 20 %.
-* A new camera angle every 1-2 seconds, locations/characters/props/faces are generated procedurally (Roblox look).
-* Words named in the narration (cabinet, computer, dog ...) appear on screen. Subtitles are the **script words**,
-  timed to your voice (speech recognition used only for timing), one word at a time, white, upper case, lower third.
-* Languages: Turkish, English, Spanish, French, Arabic (`LANG:` header of the story file).
-* The bot sends percentage progress messages and reminds you when the GitHub token (`TOKEN_EXPIRES`) is about to expire.
+**Komutlar:** `/test` hızlı demo, `/testhd` 1080p demo, `/status`, `/cancel`, `/clear`, `/id`.
 
-## Layout
-| Path | Purpose |
-|---|---|
-| `.github/workflows/poll.yml` | Telegram listener (woken by cron-job.org) |
-| `.github/workflows/render.yml` | plan -> parallel Blender shards -> assemble -> send |
-| `bot/` | Telegram bot (poll, progress, finish, messages) |
-| `engine/story.py` | story-file parser, shot planner, multilingual prop lexicon |
-| `engine/align.py` | voice-to-script word timing |
-| `engine/rbx/` | procedural Blender library: characters, faces, props, locations, camera |
-| `engine/render_shard.py` | Blender entry point (renders one frame range) |
-| `engine/post.py` | colour grade, captions, per-chunk video encoding |
-| `engine/assemble.py` | joins parts, mixes audio, builds Telegram preview |
-| `docs/STORY_FORMAT.md` | the story file format |
-| `examples/demo_story_en.txt` | demo used by `/test` and `/testhd` |
+**Dosyalar**
+- `bot/` Telegram botu
+- `pack/engine.txt` hangi motor sürümünün kullanıldığı
+- `pack/update-NNNN.tar.gz` bizim eklemelerimiz (yeni karakter, dünya, ayar). Yenisi gelince `pack/` klasörüne yükle
+- `.github/workflows/` `poll.yml` ve `render.yml`
 
-## Secrets (Settings -> Secrets and variables -> Actions)
-`TELEGRAM_BOT_TOKEN`, `ALLOWED_CHAT_ID`, `TOKEN_EXPIRES` (date the GitHub token expires, `YYYY-MM-DD`).
-
-All rights reserved. See `LICENSE` and `NOTICE.md`.
+Ayrıntı için `NOTICE.md`.
