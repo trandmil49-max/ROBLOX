@@ -1,0 +1,14 @@
+{"characters": [
+ {"name": "nazim_usta", "like": "dad", "skin": "#d9a07a", "height": 1.2,
+  "shirt": {"style": "vest", "color": "#33415c", "under": "#f1eee6", "trim": "#1d2638", "pattern_color": "#2b2b2b"},
+  "pants": {"color": "#3b3b40"}, "shoes": "#3a2a1e", "hat": {"type": "flatcap", "color": "#55595f"}, "face_hair": {"type": "moustache", "color": "#4a4a50"}},
+ {"name": "hacer_teyze", "like": "mom", "skin": "#e8b896",
+  "shirt": {"style": "apron", "color": "#2e8b7a", "under": "#f4ecd8", "trim": "#1f6a5c"},
+  "pants": {"color": "#5b4636"}, "shoes": "#4a3a2e", "hair": {"from": "grandma", "color": "#c9c9cc"}},
+ {"name": "cirak_ali", "like": "ben", "skin": "#c68a5e",
+  "shirt": {"style": "hoodie", "color": "#c0392b", "trim": "#8e2a20", "pattern_color": "#f0f0f0"},
+  "pants": {"color": "#2c3e50"}, "shoes": "#f2f2f2", "hair": {"from": "ben", "color": "#1c1410"}},
+ {"name": "kasap_haci", "like": "dad", "skin": "#e0b090", "height": 1.25,
+  "shirt": {"style": "apron", "color": "#f2f2f2", "under": "#d9d9d9", "trim": "#c9c9c9"},
+  "pants": {"color": "#2a2a30"}, "shoes": "#111", "hat": {"type": "fez", "color": "#b0182a"}, "face_hair": {"type": "beard", "color": "#2a2018"}}
+]}
