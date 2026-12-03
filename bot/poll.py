@@ -1,9 +1,9 @@
 """Telegram poller. Started by GitHub Actions (poll.yml, woken every couple of minutes by cron-job.org).
 It listens for ~100 seconds. The owner sends the MP3 and the story.json (script + staging made by Claude) in any
 order. When both are present the render starts."""
-import os, sys, time, json
+import os, sys, time, json, calendar
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
-import tg, messages as T
+import tg, messages as T, progress as PR
 
 ALLOWED = os.environ.get('ALLOWED_CHAT_ID', '').strip()
 POLL_SECONDS = int(os.environ.get('POLL_SECONDS', '100'))
@@ -81,13 +81,16 @@ def handle(msg, st):
         else: tg.send(chat_id, '⚠️ GitHub işi başlatılamadı. Token izinlerini kontrol et.')
         return
     if cmd == '/status':
-        rows = []
-        for s_ in ('in_progress', 'queued'):
-            for r in tg.runs('render.yml', s_): rows.append(T.STATUS_ROW.format(name=f"#{r['run_number']}", status='çalışıyor' if s_ == 'in_progress' else 'sırada'))
+        lines = []
+        for r in tg.runs_recent('render.yml', 10):
+            if r['status'] not in ('in_progress', 'queued', 'waiting', 'pending'): continue
+            lines.append(status_text(r))
         pend = []
         if c.get('audio'): pend.append('🎧 MP3 bekliyor')
         if c.get('story'): pend.append('📄 story.json bekliyor')
-        tg.send(chat_id, '\n'.join(rows + pend) if rows or pend else T.NO_JOBS); return
+        tg.send(chat_id, '\n\n'.join(lines + pend) if lines or pend else T.NO_JOBS, note=False); return
+    if cmd == '/devam':
+        tg.send(chat_id, resume_text(st), note=False); return
     if cmd == '/cancel':
         n = 0
         for s_ in ('in_progress', 'queued'):
@@ -113,10 +116,95 @@ def handle(msg, st):
     else:   # pasted text: this system needs the staged story.json
         if not c.get('hinted'): c['hinted'] = True; tg.send(chat_id, T.NEED_PLAN)
 
+
+MAX_TRIES = 5                      # a failed chunk is drawn again by itself up to this many times
+
+
+def status_text(r):
+    """/status for one run: progress bar, which 5-second parts are being drawn, how many are done."""
+    snap = PR.snapshot(tg.run_jobs(r['id']))
+    head = T.STATUS_HEAD.format(n=r['run_number'], pct=snap['pct'], bar=PR.bar(snap['pct']))
+    rows = [head]
+    if snap['stage'] == 'prepare': rows.append(T.STATUS_PREPARE)
+    elif snap['stage'] == 'assemble': rows.append(T.STATUS_ASSEMBLE)
+    else:
+        rows.append(T.STATUS_DONE.format(done=snap['done'], total=snap['total']))
+        if snap['running']:
+            shown = ', '.join(snap['running'][:4]); more = len(snap['running']) - 4
+            rows.append(T.STATUS_RUNNING.format(parts=shown + (' (+%d)' % more if more > 0 else '')))
+        if snap['queued']: rows.append(T.STATUS_QUEUED.format(n=snap['queued']))
+    if r.get('run_attempt', 1) > 1: rows.append(T.STATUS_RETRY.format(n=r['run_attempt']))
+    return '\n'.join(rows)
+
+
+def _failed_report(r, jobs):
+    failed = [j for j in jobs if j.get('conclusion') == 'failure']
+    prep_failed = any(j['name'] == 'prepare' for j in failed)
+    labels = [PR.label_of(j) for j in failed if PR.is_chunk(j)]
+    tail = ''
+    if failed: tail = tg.job_log_tail(failed[0]['id'])
+    return failed, prep_failed, labels, tail
+
+
+def watch(st, chat_id, force_resume=False):
+    """Watches the render runs: sends %25/%50/%75, re-runs failed jobs by itself, reports only when it truly gave up."""
+    import html
+    w = st.setdefault('_watch', {})
+    now = time.time(); out = None
+    for r in tg.runs_recent('render.yml', 12):
+        rid = str(r['id'])
+        try: age = now - calendar.timegm(time.strptime(r['created_at'], '%Y-%m-%dT%H:%M:%SZ'))
+        except Exception: age = 0
+        info = w.setdefault(rid, {})
+        if r['status'] in ('in_progress', 'queued', 'waiting', 'pending'):
+            snap = PR.snapshot(tg.run_jobs(r['id']))
+            sent = info.setdefault('sent', [])
+            crossed = [m for m in (25, 50, 75) if snap['pct'] >= m and m not in sent]
+            if crossed and snap['stage'] != 'prepare':
+                m = max(crossed); sent.extend(x for x in (25, 50, 75) if x <= m)
+                tg.send(chat_id, T.PROGRESS.format(pct=m, left=100 - m), note=False); mark()
+        elif r['status'] == 'completed' and r.get('conclusion') == 'failure' and age < 36 * 3600:
+            attempt = r.get('run_attempt', 1)
+            if info.get('handled') == attempt and not force_resume: continue
+            if force_resume and out is not None: continue
+            jobs = tg.run_jobs(r['id'])
+            failed, prep_failed, labels, tail = _failed_report(r, jobs)
+            if force_resume: info['base'] = attempt; out = 'resumed'
+            used = attempt - info.get('base', 1) + 1
+            url = r.get('html_url', '')
+            if prep_failed and not force_resume:
+                info['handled'] = attempt; mark()
+                tg.send(chat_id, T.PREP_FAILED.format(tail=html.escape(tail or '-')), note=False)
+            elif used < MAX_TRIES or force_resume:
+                if tg.rerun_failed(r['id']):
+                    info['handled'] = attempt; mark()
+                    if not force_resume:
+                        tg.send(chat_id, T.RETRYING.format(parts=(', '.join(labels[:6]) + (' ...' if len(labels) > 6 else '')) if labels else 'bir aşama',
+                                                          k=used + 1, m=MAX_TRIES), note=False)
+                else:
+                    out = None if force_resume else out
+            else:
+                info['handled'] = attempt; mark()
+                tg.send(chat_id, T.GAVE_UP.format(k=MAX_TRIES, parts=', '.join(labels[:6]) if labels else 'bir aşama', tail=html.escape(tail or '-')), note=False)
+        elif r['status'] == 'completed' and r.get('conclusion') == 'success':
+            info['done'] = True
+    for rid in list(w):                                 # keep the state small
+        if len(w) > 30 and w[rid].get('done'): del w[rid]
+    return out
+
+
+def resume_text(st):
+    out = watch(st, ALLOWED, force_resume=True)
+    return T.RESUMED if out else T.NOTHING_TO_RESUME
+
 def main():
     if not tg.TOKEN: print('TELEGRAM_BOT_TOKEN is missing'); sys.exit(1)
-    st = load_state(); end = time.time() + POLL_SECONDS; offset = None; handled = 0
+    st = load_state(); end = time.time() + POLL_SECONDS; offset = None; handled = 0; last_watch = 0.0
     while time.time() < end:
+        if ALLOWED and time.time() - last_watch > 55:
+            last_watch = time.time()
+            try: watch(st, ALLOWED)
+            except Exception as e: print('watch error', repr(e))
         ups = tg.get_updates(offset, timeout=min(25, max(1, int(end - time.time()))))
         for u in ups:
             offset = u['update_id'] + 1

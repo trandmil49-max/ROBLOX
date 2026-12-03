@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Gets the Town Story Engine (MIT licence) at the exact commit written in pack/engine.txt and lays our own files
-# (pack/update-*.tar.gz, applied in name order) over it. Re-running is safe.
+# (everything inside pack/overlay) over it. Re-running is safe.
 set -euo pipefail
 read -r REPO SHA < pack/engine.txt
 mkdir -p ~/engine-cache
@@ -13,9 +13,10 @@ if [ ! -s "$TAR" ]; then
   done
   if [ "$ok" != 1 ]; then
     rm -f "$TAR"
-    if ls pack/base.tar.xz.part-* >/dev/null 2>&1; then cat pack/base.tar.xz.part-* | tar -xJ; echo "used the engine copy stored in pack/"; ok=2
+    if ls pack/base.tar.xz.part-* >/dev/null 2>&1; then cat pack/base.tar.xz.part-* | tar -xJ; echo "used the engine copy stored in pack/"
     else echo "could not download the engine from github.com/$REPO"; exit 1; fi
   fi
 fi
 [ -s "$TAR" ] && tar -xzf "$TAR" --strip-components=1
-for u in $(ls pack/update-*.tar.gz 2>/dev/null | sort); do tar -xzf "$u"; echo "applied $u"; done
+cp -a pack/overlay/. .
+echo "applied pack/overlay"

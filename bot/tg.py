@@ -86,5 +86,43 @@ def cancel(run_id):
     return requests.post(f'{GH}/repos/{REPO}/actions/runs/{run_id}/cancel', headers=gh_headers(), timeout=30).status_code in (200, 202)
 
 def run_jobs(run_id):
-    r = requests.get(f'{GH}/repos/{REPO}/actions/runs/{run_id}/jobs', headers=gh_headers(), params={'per_page': 100}, timeout=30)
-    return r.json().get('jobs', []) if r.status_code == 200 else []
+    """All jobs of the latest attempt of a run (paged: a long video has more than 100 chunks)."""
+    jobs = []
+    for page in range(1, 8):
+        try:
+            r = requests.get(f'{GH}/repos/{REPO}/actions/runs/{run_id}/jobs', headers=gh_headers(), params={'per_page': 100, 'page': page}, timeout=30)
+        except Exception as e:
+            print('run_jobs error', e); break
+        if r.status_code != 200: break
+        got = r.json().get('jobs', [])
+        jobs += got
+        if len(got) < 100: break
+    return jobs
+
+def runs_recent(workflow, n=15):
+    """Newest runs of a workflow, whatever their state."""
+    try:
+        r = requests.get(f'{GH}/repos/{REPO}/actions/workflows/{workflow}/runs', headers=gh_headers(), params={'per_page': n}, timeout=30)
+        return r.json().get('workflow_runs', []) if r.status_code == 200 else []
+    except Exception as e:
+        print('runs_recent error', e); return []
+
+def rerun_failed(run_id):
+    """Re-run only the failed jobs of a finished run (finished chunks are kept)."""
+    try:
+        r = requests.post(f'{GH}/repos/{REPO}/actions/runs/{run_id}/rerun-failed-jobs', headers=gh_headers(), timeout=30)
+        print('rerun-failed-jobs', run_id, r.status_code, r.text[:200])
+        return r.status_code in (200, 201, 202, 204)
+    except Exception as e:
+        print('rerun error', e); return False
+
+def job_log_tail(job_id, lines=8):
+    """Last lines of a job's log that look like an error (empty string when unavailable)."""
+    try:
+        r = requests.get(f'{GH}/repos/{REPO}/actions/jobs/{job_id}/logs', headers=gh_headers(), timeout=40, allow_redirects=True)
+        if r.status_code != 200: return ''
+        rows = [l.split(' ', 1)[-1].strip() for l in r.text.splitlines() if l.strip()]
+        bad = [l for l in rows if any(k in l.lower() for k in ('error', 'failed', 'exception', 'traceback', 'could not', 'no space', 'killed', 'timeout'))]
+        return '\n'.join((bad or rows)[-lines:])[-900:]
+    except Exception as e:
+        print('log tail error', e); return ''
