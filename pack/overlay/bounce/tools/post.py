@@ -45,7 +45,7 @@ STYLES = {
 WORD_FONTS = [(os.path.join(ROOT, "assets", "fonts", "LiberationSans-Bold.ttf"), None),
               ("/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf", None),
               (os.path.join(WINF, "arialbd.ttf"), None)] + TITLE_FONTS
-STYLES["word"] = dict(fonts=WORD_FONTS, cap=34.0 / 540, base=0.72, pitch=56 / 960, stroke=2.2 / 540, track=0.0,
+STYLES["word"] = dict(fonts=WORD_FONTS, cap=38.0 / 540, base=0.72, pitch=56 / 960, stroke=3.6 / 540, track=0.0,
                       wrap=0.9, color=(255, 255, 255), pop=True)
 _font_cache = {}
 

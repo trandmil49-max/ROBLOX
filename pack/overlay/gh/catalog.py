@@ -1,9 +1,10 @@
-"""Turkish character catalog: the names a story uses -> small recipes (characters_tr.json) -> built characters.
-Only the characters a story really uses (plus its crowd) are built, so the repo stays small."""
+"""English character catalog: the names a story uses -> small recipes (characters_en.json) -> built characters.
+Two pools: 'town' (In this town stories) and 'gorilla' (Gorilla Dad stories). Only the characters a story really uses
+(plus its crowd) are built, so the repo stays small."""
 import hashlib, json, os, random
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-CAT = os.path.join(HERE, 'characters_tr.json')
+CAT = os.path.join(HERE, 'characters_en.json')
 
 
 def load():
@@ -33,25 +34,21 @@ def _rng(plan):
     return random.Random(int(seed[:10], 16))
 
 
-def pick_crowd(cat, plan, n_extras=16, n_followers=8):
-    """A Turkish-looking crowd: children, young people, parents, elders (scarves!) and shopkeepers, chosen per story."""
-    r = _rng(plan)
-    by = {}
-    for k, v in cat.items():
-        by.setdefault(v.get('kind', ''), []).append(k)
-    for k in by:
-        by[k].sort()
-    order = [('erkek', 3), ('kız', 3), ('genç', 4), ('babalar', 2), ('anneler', 3), ('amcalar', 2), ('teyzeler', 3), ('dedeler', 2), ('nineler', 2), ('meslekler:', 4)]
+def pool_of(cat, plan):
+    """'gorilla' when the story casts a Gorilla Dad family member, else 'town'."""
+    for v in (plan.get('cast') or {}).values():
+        if isinstance(v, str) and cat.get(v, {}).get('pool') == 'gorilla': return 'gorilla'
+    return 'town'
 
-    def from_kinds(prefix, n):
-        pool = [k for kind, names in by.items() if kind.startswith(prefix) for k in names]
-        return r.sample(pool, min(n, len(pool))) if pool else []
-    crowd = []
-    for prefix, n in order:
-        crowd += from_kinds(prefix, n)
-    crowd = list(dict.fromkeys(crowd))
-    r.shuffle(crowd)
-    return crowd[:n_extras], crowd[n_extras:n_extras + n_followers] or crowd[:n_followers]
+
+def pick_crowd(cat, plan, n_extras=16, n_followers=8):
+    """Background people from the same pool as the story's cast (never the cast itself), chosen per story."""
+    r = _rng(plan)
+    pool = pool_of(cat, plan)
+    cast = set(v for v in (plan.get('cast') or {}).values() if isinstance(v, str))
+    names = sorted(k for k, v in cat.items() if v.get('pool') == pool and k not in cast)
+    r.shuffle(names)
+    return names[:n_extras], (names[n_extras:n_extras + n_followers] or names[:n_followers])
 
 
 def specs_for(names, cat):

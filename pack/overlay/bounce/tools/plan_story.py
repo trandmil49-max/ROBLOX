@@ -37,6 +37,7 @@ Actors with no actions in a beat stay alive (breathing). Shots: omitted -> autom
 import json
 import math
 import os
+import random
 import re
 import sys
 
@@ -236,7 +237,7 @@ def _frame_named_props(S, b, at, group):
 
 
 F = anim.F30
-FPS = 24
+FPS = int(os.environ.get("STORY_FPS", "24") or 24)     # 60 for the finished videos (set by gh/prepare.py)
 AUTO = [("medium", "chest", 20), ("wide", "chest", -35), ("close", "chest", 10), ("medium", "high", 55),
         ("medium", "ground", -50), ("wide", "high", 120), ("close", "chest", -25)]
 
@@ -1031,7 +1032,10 @@ def build_beat(plan, i):
         S.effect(at(tt), "sfx", name=name, gain=g)
     # shots
     group = list(actors.values())
-    if b.get("shots"):
+    cut = float(plan.p.get("cut") or 0)
+    if cut > 0:
+        _fast_shots(S, i, b, actors, group, falls, walkers, reactions, dur, at, cut)
+    elif b.get("shots"):
         for sh in b["shots"]:
             on = sh.get("on")
             if isinstance(on, dict):                 # frame a spot (e.g. a turkey): invisible stand-in actor there
@@ -1068,6 +1072,112 @@ def build_beat(plan, i):
         _auto_shots(S, i, group, falls, walkers, reactions, dur, intro=bool(b.get("intro")))
     _frame_named_props(S, b, at, group)
     return S
+
+
+# ======================================================================================================================
+# FAST-CUT DIRECTOR (2026-12-05). The owner's Roblox references cut hard every 0.5-1 s and show every named object the
+# moment it is said. With plan["cut"] = N (seconds, the longest a shot may last) the story's own "shots" are ignored and
+# this director cuts the beat: a new camera every 0.55*N .. N seconds, never the same angle twice in a row, low hero
+# angles, high angles, top-down, close-ups on faces, wide group shots, a ground-level kick on every fall, a punch on every
+# reaction, and a shot of its own on every named prop at the word that names it. All choices still go through _pick_shot,
+# so a face turned away / a person in front of the lens / a cut-off head is avoided exactly as before.
+# ======================================================================================================================
+# (size, height, az): every entry is a different "look" of the same moment
+FAST_LOOKS = [("medium", "chest", 20), ("close", "chest", -15), ("wide", "ground", 35), ("medium", "high", 50),
+              ("close", "ground", -30), ("wide", "high", 110), ("medium", "ground", -45), ("close", "high", 25),
+              ("wide", "chest", -35), ("medium", "top", 0), ("close", "chest", 40), ("wide", "ground", -20)]
+
+
+def _prop_cut(S, pr, t, dur):
+    """A shot of its own on one prop (medium / close / wide, the first angle where it is really in frame and unblocked)."""
+    sub = dict(pos=pr["pos"], size=pr["size"], yaw=pr.get("yaw", 0))
+    cast = _cast_now(S)
+    for size in ("medium", "close", "wide"):
+        for daz in (15, -30, 60, -60, 100, -100, 150, 0):
+            c = C.shot(S, t, sub, size=size, height="chest", az=daz, move="push", amount=0.15)
+            ok = _SC is None or (_prop_seen_in(S, pr, c, t, min(dur, t + 0.8)) >= 0.07 and not (cast and _blocked(S, t, cast)))
+            if ok:
+                return c
+            _drop_cut(S, c)
+    return None
+
+
+def _fast_shots(S, i, b, actors, group, falls, walkers, reactions, dur, at, cut):
+    rnd = random.Random(7919 * (i + 1))
+    cast = _cast_now(S) or group
+    words = b["text"].split()
+    # 1. the cut times: every 0.55*cut .. cut seconds, plus a cut at every fall, reaction and named prop
+    times = [0.0]
+    t = 0.0
+    while True:
+        t += rnd.uniform(0.55 * cut, cut)
+        if t > dur - 0.4:
+            break
+        times.append(round(t, 2))
+    must = {}                                              # time -> ("fall"/"react"/"prop", payload)
+    for ft, a in falls:
+        must[round(max(0.0, ft - 0.3), 2)] = ("fall", (ft, a))
+    for rt, a in reactions:
+        must[round(max(0.0, rt - 0.05), 2)] = ("react", (rt, a))
+    for pr in list(S.props):
+        try:
+            if pr.get("kind") not in ("lib", "box") or not pr.get("said") or pr.get("path"):
+                continue
+            toks = [_fold(x) for x in str(pr.get("name") or pr.get("prop") or "").split() if _fold(x)]
+            wi = next((j for j, w in enumerate(words) if any(_fold(w).startswith(tk) for tk in toks)), 0)
+            tw = at("w%d" % wi) if words else 0.0
+            must[round(max(0.0, min(tw - 0.1, dur - 0.9)), 2)] = ("prop", pr)
+        except Exception:
+            continue
+    for mt in must:                                        # a required cut replaces any scheduled cut closer than 0.3 s
+        times = [x for x in times if abs(x - mt) >= 0.3 or x == 0.0]
+        if mt > 0.05 and mt < dur - 0.3:
+            times.append(mt)
+        elif mt <= 0.05:
+            times[0] = 0.0
+    times = sorted(set(times))
+    # 2. one camera per cut time
+    last_look = None
+    subj_cycle = [a for a in cast]
+    rnd.shuffle(subj_cycle)
+    n_subj = 0
+    for k, c in enumerate(times):
+        kind, pay = must.get(c, (None, None))
+        nxt = times[k + 1] if k + 1 < len(times) else dur
+        if kind == "prop":
+            if _prop_cut(S, pay, c, dur) is not None:
+                last_look = None
+                continue
+        if kind == "fall":
+            ft, a = pay
+            sh = _pick_shot(S, c, a, size="wide", height="ground", az=50 if k % 2 else -50, move="hold", pose_t=ft + 0.3)
+            C.kick(sh, ft)
+            last_look = None
+            continue
+        # a look different from the previous one
+        choices = [x for x in range(len(FAST_LOOKS)) if x != last_look]
+        li = rnd.choice(choices)
+        last_look = li
+        size, height, az = FAST_LOOKS[li]
+        if i == 0 and k == 0:                                # the hook: close, low, pushing in
+            size, height, az = "medium", "ground", 20
+        walker = next((a for t0, a in walkers if t0 <= c + 0.3), None)
+        if kind == "react":
+            rt, a = pay
+            subj, size = a, ("close" if size == "wide" else size)
+        elif walker is not None and size != "close":
+            subj = walker
+        elif size == "wide" and len(cast) > 1:
+            subj = cast                                     # wide = the whole group
+        else:
+            subj = subj_cycle[n_subj % len(subj_cycle)] if subj_cycle else (group[0] if group else None)
+            n_subj += 1
+        if subj is None:
+            continue
+        sh = _pick_shot(S, c, subj, size=size, height=height, az=az, move="push",
+                        amount=0.45 if (i == 0 and k == 0) else 0.14, follow=bool(walker) and not isinstance(subj, list))
+        if kind == "react":
+            C.punch(sh, pay[0], 0.13)
 
 
 def _blocked(S, t, others, samples=(0.05, 0.5)):

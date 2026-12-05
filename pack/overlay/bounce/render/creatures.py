@@ -387,9 +387,203 @@ def turtle(k, shell="#4f8a3a"):
     k.box((0.2, 0.5, 0.2), (0, -1.55, 0.45), "#9bb36a", bevel=0.05)
 
 
+# ----------------------------------------------------------------------------------------------------------------------
+# Monsters and dinosaurs (2026-12-05): for "a dinosaur appeared in our town" stories. Same rules as the animals above:
+# face +y, base at z = 0, about 4 studs tall at scale 1 (use scale 1.5-4 for big ones), "style:#rrggbb" sets the main colour.
+# ----------------------------------------------------------------------------------------------------------------------
+def _teeth(k, x0, y, z, n=4, w=0.9, c="#ffffff", size=0.16):
+    for i in range(n):
+        k.box((size, size, size * 1.3), (-w / 2 + w * i / max(1, n - 1), y, z), c, rot=(0, 0, 0), bevel=0.02)
+
+
+def _theropod(k, skin, belly, stripe, head_len, lean):
+    """T-rex / raptor body: big legs, small arms, long tail, big head."""
+    h = 1.0 + 0.0 * lean
+    k.box((1.5 * lean, 2.8, 1.7 * lean), (0, -0.1, 2.3), skin, bevel=0.5)                       # body
+    k.box((1.2 * lean, 2.3, 0.35), (0, 0.0, 1.6), belly, bevel=0.12)                              # belly
+    k.box((0.9 * lean, 1.4, 1.1 * lean), (0, 1.5, 3.0), skin, rot=(-25, 0, 0), bevel=0.3)         # neck
+    k.box((1.25 * lean, head_len, 1.1 * lean), (0, 2.1 + (head_len - 1.7) * 0.4, 3.55), skin, bevel=0.32)   # head
+    k.box((1.0 * lean, head_len * 0.8, 0.32), (0, 2.1 + (head_len - 1.7) * 0.4, 2.95), belly, bevel=0.1)    # lower jaw
+    _teeth(k, 0.0, 2.1 + head_len * 0.55, 3.0, n=5, w=0.85)
+    for sx in (-1, 1):
+        k.sphere(0.2, (sx * 0.52 * lean, 2.0 + (head_len - 1.7) * 0.3, 3.95), "#ffe14a", scale=(1, 0.6, 1.1), rough=0.3)
+        k.sphere(0.09, (sx * 0.55 * lean, 2.18 + (head_len - 1.7) * 0.3, 3.95), "#111111", rough=0.2)
+        k.box((0.35, 0.55, 0.3), (sx * 0.95 * lean, 0.3, 1.1), skin, bevel=0.12)                  # thigh
+        k.box((0.45, 0.5, 1.2), (sx * 0.95 * lean, 0.15, 0.7), skin, bevel=0.12)                  # shin
+        k.box((0.55, 0.95, 0.25), (sx * 0.95 * lean, 0.45, 0.12), belly, bevel=0.08)              # foot
+        k.box((0.16, 0.45, 0.16), (sx * 0.62 * lean, 1.55, 2.5), skin, rot=(-30, 0, 0), bevel=0.04)   # tiny arms
+    for i, (y, z, w) in enumerate(((-1.9, 2.15, 0.95), (-2.9, 1.95, 0.7), (-3.8, 1.8, 0.5), (-4.6, 1.7, 0.3))):
+        k.box((w * lean, 1.2, w * lean), (0, y, z), skin, bevel=0.15)                              # tail segments
+    for y in (-0.8, 0.1, 0.9, -1.7):
+        k.box((0.18, 0.5, 0.22), (0, y, 3.2 - 0.1 * abs(y)), stripe, bevel=0.03)                  # back spikes
+
+
+def trex(k, skin="#4f9a3a"):
+    _theropod(k, skin, "#d8e3a2", "#2f6a2a", head_len=1.9, lean=1.0)
+
+
+def raptor(k, skin="#d9822b"):
+    _theropod(k, skin, "#f3d9a4", "#4a2a10", head_len=1.6, lean=0.72)
+    for y in (-0.5, 0.4, 1.3):
+        for sx in (-1, 1):
+            k.box((0.08, 0.5, 0.45), (sx * 0.37, y, 2.7), "#4a2a10", bevel=0.01)                   # stripes
+
+
+def triceratops(k, skin="#8c7a5b"):
+    k.box((2.2, 3.4, 2.0), (0, -0.2, 2.1), skin, bevel=0.5)                                       # body
+    k.box((1.5, 1.4, 1.3), (0, 2.1, 2.1), skin, bevel=0.35)                                       # head
+    k.box((2.5, 0.35, 2.1), (0, 1.5, 3.1), "#c4553a", rot=(-20, 0, 0), bevel=0.1)                  # frill
+    for sx in (-1, 1):
+        k.cyl(0.14, 1.1, (sx * 0.5, 2.75, 2.8), "#f2ead2", rot=(-55, 0, 0), r2=0.03)               # brow horns
+        k.sphere(0.16, (sx * 0.45, 2.75, 2.35), "#111111", rough=0.2)
+        for y in (1.1, -1.4):
+            k.box((0.65, 0.65, 1.2), (sx * 0.75, y, 0.6), skin, bevel=0.15)                       # legs
+    k.cyl(0.12, 0.8, (0, 2.95, 2.0), "#f2ead2", rot=(-60, 0, 0), r2=0.03)                          # nose horn
+    k.box((0.4, 1.5, 0.4), (0, -2.4, 1.7), skin, rot=(10, 0, 0), bevel=0.1)
+
+
+def brontosaurus(k, skin="#6aa0c8"):
+    k.box((2.2, 4.0, 2.0), (0, 0, 3.0), skin, bevel=0.55)                                         # body
+    for i, (y, z) in enumerate(((1.8, 4.0), (2.2, 5.0), (2.4, 6.0), (2.5, 7.0))):
+        k.box((0.8 - 0.1 * i, 0.9, 1.2), (0, y, z), skin, bevel=0.25)                              # long neck
+    k.box((0.9, 1.3, 0.8), (0, 2.8, 7.8), skin, bevel=0.25)                                       # head
+    for sx in (-1, 1):
+        k.sphere(0.12, (sx * 0.4, 3.25, 8.0), "#111111", rough=0.2)
+        for y in (1.4, -1.4):
+            k.box((0.75, 0.75, 2.0), (sx * 0.85, y, 1.0), skin, bevel=0.18)                       # legs
+    for i, (y, z, w) in enumerate(((-2.6, 2.9, 1.2), (-3.8, 2.6, 0.9), (-5.0, 2.3, 0.6), (-6.0, 2.0, 0.4))):
+        k.box((w, 1.4, w), (0, y, z), skin, bevel=0.18)                                            # tail
+
+
+def dragon(k, skin="#c0392b"):
+    k.box((1.6, 3.0, 1.5), (0, 0, 2.3), skin, bevel=0.45)                                         # body
+    k.box((1.2, 2.3, 0.3), (0, 0.1, 1.7), "#f0c75e", bevel=0.1)                                   # belly
+    k.box((0.8, 1.4, 0.9), (0, 1.7, 3.1), skin, rot=(-30, 0, 0), bevel=0.25)                       # neck
+    k.box((1.1, 1.6, 0.95), (0, 2.5, 3.7), skin, bevel=0.3)                                        # head
+    for sx in (-1, 1):
+        k.cyl(0.14, 1.0, (sx * 0.35, 2.2, 4.5), "#f0e6c8", rot=(-25, sx * 12, 0), r2=0.03)         # horns
+        k.sphere(0.16, (sx * 0.4, 2.9, 3.95), "#ffe14a", scale=(1, 0.6, 1.1), rough=0.3)
+        k.box((1.3, 1.9, 0.12), (sx * 1.35, -0.3, 3.35), "#8e2a20", rot=(0, sx * 10, sx * -12), bevel=0.04)   # wings
+        k.box((1.3, 1.5, 0.1), (sx * 2.5, -0.5, 3.6), "#a8352a", rot=(0, sx * 14, sx * -16), bevel=0.04)
+        for y in (0.8, -0.8):
+            k.box((0.5, 0.6, 1.0), (sx * 0.8, y, 0.55), skin, bevel=0.12)                         # legs
+    for i, (y, z, w) in enumerate(((-1.8, 2.2, 0.9), (-2.8, 2.0, 0.65), (-3.7, 1.9, 0.45))):
+        k.box((w, 1.1, w), (0, y, z), skin, bevel=0.14)
+    _teeth(k, 0.0, 3.3, 3.45, n=4, w=0.7)
+    for y in (-0.6, 0.3, 1.2):
+        k.box((0.14, 0.4, 0.3), (0, y, 3.15 - 0.1 * y), "#f0c75e", bevel=0.03)
+
+
+def monster(k, fur="#8e5bd1"):
+    k.box((2.6, 2.2, 2.8), (0, 0, 2.5), fur, bevel=0.8)                                           # big furry body
+    k.box((1.8, 0.3, 1.6), (0, 1.12, 2.2), "#d9c2f5", bevel=0.2)                                   # belly patch
+    k.sphere(0.7, (0, 1.05, 3.4), "#ffffff", scale=(1, 0.55, 1), rough=0.3)                       # one huge eye
+    k.sphere(0.33, (0, 1.35, 3.4), "#2a9d4a", scale=(1, 0.5, 1), rough=0.2)
+    k.sphere(0.16, (0, 1.55, 3.45), "#111111", rough=0.2)
+    k.box((1.5, 0.3, 0.5), (0, 1.15, 2.7), "#2b0f3a", bevel=0.1)                                   # mouth
+    _teeth(k, 0.0, 1.35, 2.82, n=5, w=1.3)
+    for sx in (-1, 1):
+        k.cyl(0.25, 1.2, (sx * 0.9, 0.3, 4.3), "#f2ead2", rot=(0, sx * 15, 0), r2=0.06)           # horns
+        k.box((0.7, 0.7, 1.9), (sx * 1.6, 0.2, 2.2), fur, rot=(0, sx * -12, 0), bevel=0.25)         # arms
+        k.box((0.8, 0.9, 0.4), (sx * 1.75, 0.3, 1.2), "#d9c2f5", bevel=0.15)                      # hands
+        k.box((0.9, 1.0, 1.0), (sx * 0.8, 0.2, 0.5), fur, bevel=0.25)                              # feet
+
+
+def gorilla(k, fur="#3a3a40"):
+    k.box((2.2, 1.5, 2.2), (0, 0, 2.6), fur, bevel=0.6)                                           # torso
+    k.box((1.5, 0.3, 1.5), (0, 0.72, 2.5), "#55555e", bevel=0.15)                                  # chest
+    k.box((1.1, 1.0, 1.0), (0, 0.35, 4.0), fur, bevel=0.3)                                         # head
+    k.box((0.8, 0.3, 0.7), (0, 0.85, 3.9), "#7a6a60", bevel=0.12)                                  # face
+    for sx in (-1, 1):
+        k.sphere(0.11, (sx * 0.28, 0.9, 4.15), "#111111", rough=0.2)
+        k.box((0.8, 0.8, 2.2), (sx * 1.5, 0.1, 2.3), fur, rot=(-8, 0, sx * -6), bevel=0.25)          # long arms
+        k.box((0.85, 0.9, 0.5), (sx * 1.55, 0.3, 0.9), "#55555e", bevel=0.15)                      # fists
+        k.box((0.8, 0.9, 1.3), (sx * 0.65, 0.0, 0.7), fur, bevel=0.2)                              # legs
+    _teeth(k, 0.0, 1.0, 3.62, n=2, w=0.3)
+
+
+def bear(k, fur="#7a4a28"):
+    k.box((2.0, 3.0, 1.9), (0, 0, 2.2), fur, bevel=0.6)
+    k.box((1.5, 1.3, 1.3), (0, 2.0, 2.7), fur, bevel=0.4)
+    k.box((0.8, 0.6, 0.6), (0, 2.7, 2.45), "#c9a27a", bevel=0.2)
+    k.box((0.3, 0.2, 0.2), (0, 3.0, 2.6), "#111111", bevel=0.06)
+    for sx in (-1, 1):
+        k.sphere(0.32, (sx * 0.55, 1.8, 3.45), fur, rough=0.8)
+        _eye_pair(k, 0.38, 2.65, 2.95, r=0.1)
+        for y in (1.0, -1.0):
+            k.box((0.8, 0.9, 1.4), (sx * 0.7, y, 0.7), fur, bevel=0.2)
+
+
+def wolf(k, coat="#8c8f96"):
+    k.box((1.0, 2.5, 1.1), (0, -0.1, 1.9), coat, bevel=0.3)
+    k.box((1.0, 1.0, 0.9), (0, 1.5, 2.3), coat, bevel=0.28)
+    k.box((0.55, 0.9, 0.45), (0, 2.25, 2.1), "#d8d8dc", bevel=0.15)
+    k.box((0.2, 0.14, 0.18), (0, 2.75, 2.2), "#111111", bevel=0.05)
+    for sx in (-1, 1):
+        k.cyl(0.2, 0.6, (sx * 0.3, 1.35, 2.95), coat, r2=0.04)                                    # pointy ears
+        _eye_pair(k, 0.28, 2.0, 2.45, r=0.09, color="#e6b422")
+        for y in (0.7, -0.9):
+            k.box((0.3, 0.35, 1.3), (sx * 0.32, y, 0.65), coat, bevel=0.08)
+    k.box((0.3, 1.5, 0.3), (0, -1.6, 1.8), coat, rot=(25, 0, 0), bevel=0.1)
+
+
+def shark(k, skin="#6f8798"):
+    k.box((1.5, 4.2, 1.5), (0, 0, 1.6), skin, bevel=0.6)
+    k.box((1.2, 3.2, 0.5), (0, 0.2, 1.0), "#e8eef2", bevel=0.2)
+    k.box((0.14, 1.2, 1.3), (0, -0.1, 2.9), skin, rot=(-20, 0, 0), bevel=0.04)                     # dorsal fin
+    k.box((0.2, 1.1, 1.8), (0, -2.5, 2.0), skin, rot=(25, 0, 0), bevel=0.05)                       # tail
+    for sx in (-1, 1):
+        k.box((1.2, 0.8, 0.14), (sx * 1.2, 0.5, 1.2), skin, rot=(0, 0, sx * -20), bevel=0.03)      # side fins
+        _eye_pair(k, 0.62, 1.8, 1.9, r=0.1)
+    k.box((1.0, 0.1, 0.15), (0, 2.1, 1.45), "#2a2a2e", bevel=0.02)                                 # mouth line
+    _teeth(k, 0.0, 2.12, 1.4, n=5, w=0.8, size=0.12)
+
+
+def spider(k, body="#2a2a33"):
+    k.sphere(1.1, (0, -0.8, 1.6), body, scale=(1, 1.2, 0.9), rough=0.5)
+    k.sphere(0.7, (0, 0.8, 1.7), body, rough=0.5)
+    for sx in (-1, 1):
+        for i, y in enumerate((1.2, 0.6, 0.0, -0.6)):
+            k.box((1.8, 0.14, 0.14), (sx * 1.4, y, 1.7 + 0.1 * i), body, rot=(0, 0, sx * (28 - 12 * i)), bevel=0.03)
+            k.box((0.14, 0.14, 1.6), (sx * 2.3, y, 0.9), body, rot=(0, sx * 10, 0), bevel=0.03)
+        for dz in (0.0, 0.22):
+            k.sphere(0.12, (sx * 0.22, 1.42, 1.95 + dz), "#e53935", rough=0.2)
+
+
+def crocodile(k, skin="#4f8a3a"):
+    k.box((1.5, 3.6, 0.95), (0, -0.3, 0.9), skin, bevel=0.3)
+    k.box((1.0, 2.0, 0.6), (0, 2.1, 0.95), skin, bevel=0.2)
+    k.box((0.9, 1.6, 0.18), (0, 2.1, 0.55), "#d8e3a2", bevel=0.05)
+    k.box((1.2, 3.2, 0.2), (0, -0.3, 0.45), "#d8e3a2", bevel=0.08)
+    for i, (y, w) in enumerate(((-2.6, 0.9), (-3.6, 0.65), (-4.6, 0.45))):
+        k.box((w, 1.2, 0.5), (0, y, 0.7 - 0.1 * i), skin, bevel=0.12)
+    for sx in (-1, 1):
+        _eye_pair(k, 0.38, 1.4, 1.5, r=0.1, color="#e6b422")
+        for y in (0.9, -1.4):
+            k.box((0.5, 0.8, 0.45), (sx * 0.95, y, 0.28), skin, bevel=0.1)
+    _teeth(k, 0.0, 3.0, 0.7, n=6, w=0.8, size=0.1)
+
+
+def elephant(k, skin="#9a9aa6"):
+    k.box((2.2, 3.6, 2.4), (0, 0, 3.0), skin, bevel=0.7)
+    k.box((1.6, 1.5, 1.6), (0, 2.2, 3.5), skin, bevel=0.45)
+    for i, (y, z) in enumerate(((3.1, 3.0), (3.4, 2.3), (3.5, 1.6))):
+        k.box((0.5 - 0.07 * i, 0.5, 0.8), (0, y, z), skin, bevel=0.15)                             # trunk
+    for sx in (-1, 1):
+        k.box((0.2, 1.6, 1.8), (sx * 1.0, 1.8, 3.6), "#b8b8c4", rot=(0, 0, sx * -10), bevel=0.05)  # ears
+        k.cyl(0.12, 1.1, (sx * 0.5, 3.0, 2.7), "#f6f0dc", rot=(-50, 0, 0), r2=0.04)              # tusks
+        _eye_pair(k, 0.5, 2.95, 3.9, r=0.1)
+        for y in (1.2, -1.2):
+            k.box((0.9, 0.9, 1.8), (sx * 0.8, y, 0.9), skin, bevel=0.2)
+    k.box((0.15, 0.15, 1.4), (0, -2.0, 2.6), skin, bevel=0.05)
+
+
 _ANIMALS = dict(cat=cat, seagull=seagull, chicken=chicken, rooster=rooster, duck=duck, sheep=sheep, goat=goat, cow=cow,
-                donkey=donkey, horse=horse, rabbit=rabbit, turtle=turtle)
-_COLOURED = ("cat", "chicken", "duck", "sheep", "goat", "cow", "donkey", "horse", "rabbit", "turtle")   # "style:#rrggbb"
+                donkey=donkey, horse=horse, rabbit=rabbit, turtle=turtle, trex=trex, raptor=raptor, triceratops=triceratops,
+                brontosaurus=brontosaurus, dragon=dragon, monster=monster, gorilla=gorilla, bear=bear, wolf=wolf, shark=shark,
+                spider=spider, crocodile=crocodile, elephant=elephant)
+_COLOURED = ("cat", "chicken", "duck", "sheep", "goat", "cow", "donkey", "horse", "rabbit", "turtle", "trex", "raptor", "triceratops",
+             "brontosaurus", "dragon", "monster", "gorilla", "bear", "wolf", "shark", "spider", "crocodile", "elephant")   # "style:#rrggbb"
 
 
 def build(style_spec, loc=(0, 0, 0), yaw=0.0, scale=1.0):

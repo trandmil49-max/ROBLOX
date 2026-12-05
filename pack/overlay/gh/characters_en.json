@@ -1,0 +1,3398 @@
+{
+"leo_boy": {
+"desc": "boy, about 7 years old",
+"kind": "boy",
+"pool": "town",
+"spec": {
+"name": "leo_boy",
+"like": "ben",
+"height": 0.93,
+"skin": "#d9a77a",
+"shirt": {
+"style": "sweater",
+"color": "#9d4edd"
+},
+"pants": {
+"style": "long",
+"color": "#3d405b"
+},
+"shoes": "#1d3557",
+"hair": {
+"from": "dex",
+"index": 0,
+"color": "#e8c46a"
+}
+}
+},
+"max_boy": {
+"desc": "boy, about 12 years old",
+"kind": "boy",
+"pool": "town",
+"spec": {
+"name": "max_boy",
+"like": "ben",
+"height": 0.93,
+"skin": "#f2cfae",
+"shirt": {
+"style": "tee",
+"color": "#118ab2"
+},
+"pants": {
+"style": "shorts",
+"color": "#1d3557"
+},
+"shoes": "#c0392b",
+"hair": {
+"from": "red",
+"index": 1,
+"color": "#c9a24a"
+}
+}
+},
+"finn_boy": {
+"desc": "boy, about 8 years old",
+"kind": "boy",
+"pool": "town",
+"spec": {
+"name": "finn_boy",
+"like": "ben",
+"height": 0.88,
+"skin": "#c68a5e",
+"shirt": {
+"style": "polo",
+"color": "#80ed99"
+},
+"pants": {
+"style": "long",
+"color": "#6b5d4a"
+},
+"shoes": "#222222",
+"hair": {
+"from": "dad",
+"index": 0,
+"color": "#d9d9d9"
+}
+}
+},
+"owen_boy": {
+"desc": "boy, about 7 years old",
+"kind": "boy",
+"pool": "town",
+"spec": {
+"name": "owen_boy",
+"like": "ben",
+"height": 0.9,
+"skin": "#7b4a2e",
+"shirt": {
+"style": "tee",
+"color": "#e76f51"
+},
+"pants": {
+"style": "long",
+"color": "#2b2d42"
+},
+"shoes": "#1d3557",
+"hair": {
+"from": "red",
+"index": 1,
+"color": "#1c1410"
+},
+"hat": {
+"type": "bucket",
+"color": "#3d405b"
+}
+}
+},
+"eli_boy": {
+"desc": "boy, about 11 years old",
+"kind": "boy",
+"pool": "town",
+"spec": {
+"name": "eli_boy",
+"like": "ben",
+"height": 0.9,
+"skin": "#f6dcc0",
+"shirt": {
+"style": "sweater",
+"color": "#ffd166"
+},
+"pants": {
+"style": "long",
+"color": "#4a4e69"
+},
+"shoes": "#f2f2f2",
+"hair": {
+"from": "remy",
+"index": 0,
+"color": "#2b1d14"
+}
+}
+},
+"noah_boy": {
+"desc": "boy, about 11 years old",
+"kind": "boy",
+"pool": "town",
+"spec": {
+"name": "noah_boy",
+"like": "ben",
+"height": 0.94,
+"skin": "#f2cfae",
+"shirt": {
+"style": "hoodie",
+"color": "#06d6a0"
+},
+"pants": {
+"style": "long",
+"color": "#2b2d42"
+},
+"shoes": "#1d3557",
+"hair": {
+"from": "remy",
+"index": 0,
+"color": "#8a5a2b"
+},
+"hat": {
+"type": "bucket",
+"color": "#1d3557"
+}
+}
+},
+"ryan_boy": {
+"desc": "boy, about 10 years old",
+"kind": "boy",
+"pool": "town",
+"spec": {
+"name": "ryan_boy",
+"like": "ben",
+"height": 0.87,
+"skin": "#ecc29c",
+"shirt": {
+"style": "sweater",
+"color": "#06d6a0"
+},
+"pants": {
+"style": "long",
+"color": "#2b2d42"
+},
+"shoes": "#222222",
+"hair": {
+"from": "kai",
+"index": 0,
+"color": "#4a3020"
+},
+"hat": {
+"type": "beanie",
+"color": "#ffbe0b"
+}
+}
+},
+"cole_boy": {
+"desc": "boy, about 9 years old",
+"kind": "boy",
+"pool": "town",
+"spec": {
+"name": "cole_boy",
+"like": "ben",
+"height": 0.89,
+"skin": "#7b4a2e",
+"shirt": {
+"style": "polo",
+"color": "#80ed99"
+},
+"pants": {
+"style": "long",
+"color": "#22223b"
+},
+"shoes": "#2b2f3a",
+"hair": {
+"from": "dex",
+"index": 0,
+"color": "#121212"
+}
+}
+},
+"jude_boy": {
+"desc": "boy, about 12 years old",
+"kind": "boy",
+"pool": "town",
+"spec": {
+"name": "jude_boy",
+"like": "ben",
+"height": 0.94,
+"skin": "#f2cfae",
+"shirt": {
+"style": "hoodie",
+"color": "#ff006e"
+},
+"pants": {
+"style": "long",
+"color": "#1d3557"
+},
+"shoes": "#5a3a22",
+"hair": {
+"from": "red",
+"index": 1,
+"color": "#5a3a22"
+}
+}
+},
+"ace_boy": {
+"desc": "boy, about 8 years old",
+"kind": "boy",
+"pool": "town",
+"spec": {
+"name": "ace_boy",
+"like": "ben",
+"height": 0.9,
+"skin": "#c68a5e",
+"shirt": {
+"style": "tee",
+"color": "#ff006e"
+},
+"pants": {
+"style": "shorts",
+"color": "#343a40"
+},
+"shoes": "#5a3a22",
+"hair": {
+"from": "jax",
+"index": 0,
+"color": "#4a3020"
+}
+}
+},
+"dane_boy": {
+"desc": "boy, about 9 years old",
+"kind": "boy",
+"pool": "town",
+"spec": {
+"name": "dane_boy",
+"like": "ben",
+"height": 0.95,
+"skin": "#a86b44",
+"shirt": {
+"style": "polo",
+"color": "#2a9d8f"
+},
+"pants": {
+"style": "shorts",
+"color": "#4a4e69"
+},
+"shoes": "#c0392b",
+"hair": {
+"from": "remy",
+"index": 0,
+"color": "#d9d9d9"
+},
+"hat": {
+"type": "beanie",
+"color": "#8338ec"
+}
+}
+},
+"ford_boy": {
+"desc": "boy, about 7 years old",
+"kind": "boy",
+"pool": "town",
+"spec": {
+"name": "ford_boy",
+"like": "ben",
+"height": 0.84,
+"skin": "#ecc29c",
+"shirt": {
+"style": "tee",
+"color": "#00b4d8"
+},
+"pants": {
+"style": "long",
+"color": "#343a40"
+},
+"shoes": "#c0392b",
+"hair": {
+"from": "red",
+"index": 1,
+"color": "#c9a24a"
+},
+"hat": {
+"type": "bucket",
+"color": "#457b9d"
+}
+}
+},
+"gus_boy": {
+"desc": "boy, about 11 years old",
+"kind": "boy",
+"pool": "town",
+"spec": {
+"name": "gus_boy",
+"like": "ben",
+"height": 0.95,
+"skin": "#ecc29c",
+"shirt": {
+"style": "polo",
+"color": "#9d4edd"
+},
+"pants": {
+"style": "shorts",
+"color": "#22223b"
+},
+"shoes": "#2b2f3a",
+"hair": {
+"from": "remy",
+"index": 0,
+"color": "#c9a24a"
+}
+}
+},
+"hugo_boy": {
+"desc": "boy, about 12 years old",
+"kind": "boy",
+"pool": "town",
+"spec": {
+"name": "hugo_boy",
+"like": "ben",
+"height": 0.93,
+"skin": "#f6dcc0",
+"shirt": {
+"style": "hoodie",
+"color": "#8338ec"
+},
+"pants": {
+"style": "shorts",
+"color": "#343a40"
+},
+"shoes": "#1d3557",
+"hair": {
+"from": "jax",
+"index": 0,
+"color": "#e8c46a"
+}
+}
+},
+"maya_girl": {
+"desc": "girl, about 10 years old",
+"kind": "girl",
+"pool": "town",
+"spec": {
+"name": "maya_girl",
+"like": "mia",
+"height": 0.95,
+"skin": "#f2cfae",
+"shirt": {
+"style": "sweater",
+"color": "#4361ee"
+},
+"pants": {
+"style": "long",
+"color": "#2f3e46"
+},
+"shoes": "#222222",
+"hair": {
+"from": "nora",
+"index": 0,
+"color": "#8a5a2b"
+},
+"hat": {
+"type": "beanie",
+"color": "#5a3e2b"
+}
+}
+},
+"ruby_girl": {
+"desc": "girl, about 7 years old",
+"kind": "girl",
+"pool": "town",
+"spec": {
+"name": "ruby_girl",
+"like": "mia",
+"height": 0.9,
+"skin": "#e0b48c",
+"shirt": {
+"style": "tee",
+"color": "#e76f51"
+},
+"pants": {
+"style": "long",
+"color": "#1d3557"
+},
+"shoes": "#c0392b",
+"hair": {
+"from": "lily",
+"index": 0,
+"color": "#4a3020"
+}
+}
+},
+"nell_girl": {
+"desc": "girl, about 9 years old",
+"kind": "girl",
+"pool": "town",
+"spec": {
+"name": "nell_girl",
+"like": "mia",
+"height": 0.93,
+"skin": "#f6dcc0",
+"shirt": {
+"style": "sweater",
+"color": "#457b9d"
+},
+"pants": {
+"style": "long",
+"color": "#2f3e46"
+},
+"shoes": "#1d3557",
+"hair": {
+"from": "skye",
+"index": 0,
+"color": "#2b1d14"
+},
+"hat": {
+"type": "beret",
+"color": "#e63946"
+}
+}
+},
+"ivy_girl": {
+"desc": "girl, about 9 years old",
+"kind": "girl",
+"pool": "town",
+"spec": {
+"name": "ivy_girl",
+"like": "mia",
+"height": 0.88,
+"skin": "#d9a77a",
+"shirt": {
+"style": "hoodie",
+"color": "#ff006e"
+},
+"pants": {
+"style": "long",
+"color": "#1d3557"
+},
+"shoes": "#1d3557",
+"hair": {
+"from": "lily",
+"index": 0,
+"color": "#e8c46a"
+},
+"hat": {
+"type": "beanie",
+"color": "#2f3e46"
+}
+}
+},
+"june_girl": {
+"desc": "girl, about 11 years old",
+"kind": "girl",
+"pool": "town",
+"spec": {
+"name": "june_girl",
+"like": "mia",
+"height": 0.97,
+"skin": "#e0b48c",
+"shirt": {
+"style": "polo",
+"color": "#00b4d8"
+},
+"pants": {
+"style": "long",
+"color": "#4a4e69"
+},
+"shoes": "#222222",
+"hair": {
+"from": "lily",
+"index": 0,
+"color": "#d9d9d9"
+}
+}
+},
+"cleo_girl": {
+"desc": "girl, about 12 years old",
+"kind": "girl",
+"pool": "town",
+"spec": {
+"name": "cleo_girl",
+"like": "mia",
+"height": 0.92,
+"skin": "#f2cfae",
+"shirt": {
+"style": "tee",
+"color": "#70e000"
+},
+"pants": {
+"style": "long",
+"color": "#6b5d4a"
+},
+"shoes": "#1d3557",
+"hair": {
+"from": "tess",
+"index": 0,
+"color": "#121212"
+}
+}
+},
+"tara_girl": {
+"desc": "girl, about 7 years old",
+"kind": "girl",
+"pool": "town",
+"spec": {
+"name": "tara_girl",
+"like": "mia",
+"height": 0.95,
+"skin": "#ecc29c",
+"shirt": {
+"style": "hoodie",
+"color": "#e63946"
+},
+"pants": {
+"style": "long",
+"color": "#1d3557"
+},
+"shoes": "#1d3557",
+"hair": {
+"from": "lily",
+"index": 0,
+"color": "#b5532a"
+},
+"hat": {
+"type": "beret",
+"color": "#70e000"
+}
+}
+},
+"lola_girl": {
+"desc": "girl, about 9 years old",
+"kind": "girl",
+"pool": "town",
+"spec": {
+"name": "lola_girl",
+"like": "mia",
+"height": 0.96,
+"skin": "#f2cfae",
+"shirt": {
+"style": "sweater",
+"color": "#8338ec"
+},
+"pants": {
+"style": "long",
+"color": "#2b2d42"
+},
+"shoes": "#222222",
+"hair": {
+"from": "mia",
+"index": 0,
+"color": "#4a3020"
+},
+"hat": {
+"type": "bucket",
+"color": "#6b5d4a"
+}
+}
+},
+"pia_girl": {
+"desc": "girl, about 9 years old",
+"kind": "girl",
+"pool": "town",
+"spec": {
+"name": "pia_girl",
+"like": "mia",
+"height": 0.84,
+"skin": "#c68a5e",
+"shirt": {
+"style": "hoodie",
+"color": "#06d6a0"
+},
+"pants": {
+"style": "long",
+"color": "#6b5d4a"
+},
+"shoes": "#222222",
+"hair": {
+"from": "lily",
+"index": 0,
+"color": "#1c1410"
+}
+}
+},
+"wren_girl": {
+"desc": "girl, about 11 years old",
+"kind": "girl",
+"pool": "town",
+"spec": {
+"name": "wren_girl",
+"like": "mia",
+"height": 0.84,
+"skin": "#7b4a2e",
+"shirt": {
+"style": "tee",
+"color": "#ef476f"
+},
+"pants": {
+"style": "long",
+"color": "#264653"
+},
+"shoes": "#222222",
+"hair": {
+"from": "nora",
+"index": 0,
+"color": "#b5532a"
+}
+}
+},
+"sage_girl": {
+"desc": "girl, about 11 years old",
+"kind": "girl",
+"pool": "town",
+"spec": {
+"name": "sage_girl",
+"like": "mia",
+"height": 0.93,
+"skin": "#e0b48c",
+"shirt": {
+"style": "polo",
+"color": "#457b9d"
+},
+"pants": {
+"style": "long",
+"color": "#264653"
+},
+"shoes": "#5a3a22",
+"hair": {
+"from": "lily",
+"index": 0,
+"color": "#121212"
+}
+}
+},
+"dora_girl": {
+"desc": "girl, about 9 years old",
+"kind": "girl",
+"pool": "town",
+"spec": {
+"name": "dora_girl",
+"like": "mia",
+"height": 0.85,
+"skin": "#f2cfae",
+"shirt": {
+"style": "tee",
+"color": "#457b9d"
+},
+"pants": {
+"style": "long",
+"color": "#2b2d42"
+},
+"shoes": "#2b2f3a",
+"hair": {
+"from": "tess",
+"index": 0,
+"color": "#b5532a"
+}
+}
+},
+"elle_girl": {
+"desc": "girl, about 7 years old",
+"kind": "girl",
+"pool": "town",
+"spec": {
+"name": "elle_girl",
+"like": "mia",
+"height": 0.96,
+"skin": "#f2cfae",
+"shirt": {
+"style": "tee",
+"color": "#e76f51"
+},
+"pants": {
+"style": "long",
+"color": "#3d405b"
+},
+"shoes": "#c0392b",
+"hair": {
+"from": "skye",
+"index": 0,
+"color": "#e8c46a"
+},
+"hat": {
+"type": "beret",
+"color": "#06d6a0"
+}
+}
+},
+"fern_girl": {
+"desc": "girl, about 9 years old",
+"kind": "girl",
+"pool": "town",
+"spec": {
+"name": "fern_girl",
+"like": "mia",
+"height": 0.86,
+"skin": "#c68a5e",
+"shirt": {
+"style": "polo",
+"color": "#80ed99"
+},
+"pants": {
+"style": "long",
+"color": "#22223b"
+},
+"shoes": "#5a3a22",
+"hair": {
+"from": "skye",
+"index": 0,
+"color": "#121212"
+},
+"hat": {
+"type": "beanie",
+"color": "#70e000"
+}
+}
+},
+"jordan_teen": {
+"desc": "teenage boy",
+"kind": "teen",
+"pool": "town",
+"spec": {
+"name": "jordan_teen",
+"like": "ben",
+"height": 1.1,
+"skin": "#f2cfae",
+"shirt": {
+"style": "tee",
+"color": "#80ed99"
+},
+"pants": {
+"style": "long",
+"color": "#264653"
+},
+"shoes": "#c0392b",
+"hair": {
+"from": "remy",
+"index": 0,
+"color": "#5a3a22"
+}
+}
+},
+"miles_teen": {
+"desc": "teenage boy",
+"kind": "teen",
+"pool": "town",
+"spec": {
+"name": "miles_teen",
+"like": "ben",
+"height": 1.1,
+"skin": "#a86b44",
+"shirt": {
+"style": "tee",
+"color": "#e76f51"
+},
+"pants": {
+"style": "long",
+"color": "#4a4e69"
+},
+"shoes": "#222222",
+"hair": {
+"from": "ben",
+"index": 0,
+"color": "#8a5a2b"
+},
+"hat": {
+"type": "cap",
+"color": "#f72585"
+}
+}
+},
+"reese_teen": {
+"desc": "teenage boy",
+"kind": "teen",
+"pool": "town",
+"spec": {
+"name": "reese_teen",
+"like": "ben",
+"height": 1.04,
+"skin": "#ecc29c",
+"shirt": {
+"style": "polo",
+"color": "#9d4edd"
+},
+"pants": {
+"style": "long",
+"color": "#2f3e46"
+},
+"shoes": "#5a3a22",
+"hair": {
+"from": "remy",
+"index": 0,
+"color": "#b5532a"
+}
+}
+},
+"cade_teen": {
+"desc": "teenage boy",
+"kind": "teen",
+"pool": "town",
+"spec": {
+"name": "cade_teen",
+"like": "ben",
+"height": 1.11,
+"skin": "#d9a77a",
+"shirt": {
+"style": "polo",
+"color": "#f72585"
+},
+"pants": {
+"style": "long",
+"color": "#264653"
+},
+"shoes": "#1d3557",
+"hair": {
+"from": "dad",
+"index": 0,
+"color": "#5a3a22"
+},
+"hat": {
+"type": "beanie",
+"color": "#118ab2"
+}
+}
+},
+"troy_teen": {
+"desc": "teenage boy",
+"kind": "teen",
+"pool": "town",
+"spec": {
+"name": "troy_teen",
+"like": "ben",
+"height": 1.07,
+"skin": "#ecc29c",
+"shirt": {
+"style": "hoodie",
+"color": "#4361ee"
+},
+"pants": {
+"style": "long",
+"color": "#2b2d42"
+},
+"shoes": "#f2f2f2",
+"hair": {
+"from": "kai",
+"index": 0,
+"color": "#c9a24a"
+}
+}
+},
+"blake_teen": {
+"desc": "teenage boy",
+"kind": "teen",
+"pool": "town",
+"spec": {
+"name": "blake_teen",
+"like": "ben",
+"height": 1.09,
+"skin": "#f2cfae",
+"shirt": {
+"style": "tee",
+"color": "#06d6a0"
+},
+"pants": {
+"style": "long",
+"color": "#22223b"
+},
+"shoes": "#f2f2f2",
+"hair": {
+"from": "jax",
+"index": 0,
+"color": "#b5532a"
+},
+"hat": {
+"type": "cap",
+"color": "#e63946"
+}
+}
+},
+"harper_teen": {
+"desc": "teenage girl",
+"kind": "teen",
+"pool": "town",
+"spec": {
+"name": "harper_teen",
+"like": "mia",
+"height": 1.01,
+"skin": "#c68a5e",
+"shirt": {
+"style": "hoodie",
+"color": "#118ab2"
+},
+"pants": {
+"style": "long",
+"color": "#4a4e69"
+},
+"shoes": "#5a3a22",
+"hair": {
+"from": "zoe",
+"index": 0,
+"color": "#2b1d14"
+}
+}
+},
+"skyler_teen": {
+"desc": "teenage girl",
+"kind": "teen",
+"pool": "town",
+"spec": {
+"name": "skyler_teen",
+"like": "mia",
+"height": 1.07,
+"skin": "#f2cfae",
+"shirt": {
+"style": "sweater",
+"color": "#fb5607"
+},
+"pants": {
+"style": "long",
+"color": "#1d3557"
+},
+"shoes": "#f2f2f2",
+"hair": {
+"from": "holly",
+"index": 1,
+"color": "#5a3a22"
+}
+}
+},
+"quinn_teen": {
+"desc": "teenage girl",
+"kind": "teen",
+"pool": "town",
+"spec": {
+"name": "quinn_teen",
+"like": "mia",
+"height": 1.03,
+"skin": "#ecc29c",
+"shirt": {
+"style": "tee",
+"color": "#9d4edd"
+},
+"pants": {
+"style": "long",
+"color": "#6b5d4a"
+},
+"shoes": "#c0392b",
+"hair": {
+"from": "tess",
+"index": 0,
+"color": "#b5532a"
+},
+"hat": {
+"type": "beret",
+"color": "#9d4edd"
+}
+}
+},
+"jade_teen": {
+"desc": "teenage girl",
+"kind": "teen",
+"pool": "town",
+"spec": {
+"name": "jade_teen",
+"like": "mia",
+"height": 1.06,
+"skin": "#e0b48c",
+"shirt": {
+"style": "tee",
+"color": "#2a9d8f"
+},
+"pants": {
+"style": "long",
+"color": "#5a3e2b"
+},
+"shoes": "#c0392b",
+"hair": {
+"from": "zoe",
+"index": 0,
+"color": "#121212"
+},
+"hat": {
+"type": "beret",
+"color": "#3d405b"
+}
+}
+},
+"tessa_teen": {
+"desc": "teenage girl",
+"kind": "teen",
+"pool": "town",
+"spec": {
+"name": "tessa_teen",
+"like": "mia",
+"height": 1.06,
+"skin": "#c68a5e",
+"shirt": {
+"style": "hoodie",
+"color": "#00b4d8"
+},
+"pants": {
+"style": "long",
+"color": "#343a40"
+},
+"shoes": "#c0392b",
+"hair": {
+"from": "tess",
+"index": 0,
+"color": "#5a3a22"
+}
+}
+},
+"nova_teen": {
+"desc": "teenage girl",
+"kind": "teen",
+"pool": "town",
+"spec": {
+"name": "nova_teen",
+"like": "mia",
+"height": 1.05,
+"skin": "#f6dcc0",
+"shirt": {
+"style": "hoodie",
+"color": "#80ed99"
+},
+"pants": {
+"style": "long",
+"color": "#2f3e46"
+},
+"shoes": "#1d3557",
+"hair": {
+"from": "lily",
+"index": 0,
+"color": "#2b1d14"
+}
+}
+},
+"sam_man": {
+"desc": "grown man, about 38",
+"kind": "man",
+"pool": "town",
+"spec": {
+"name": "sam_man",
+"like": "dad",
+"height": 1.2,
+"skin": "#ecc29c",
+"shirt": {
+"style": "vest",
+"color": "#06d6a0",
+"under": "#f0f0f0"
+},
+"pants": {
+"style": "long",
+"color": "#3d405b"
+},
+"shoes": "#222222",
+"hair": {
+"from": "doctor",
+"index": 0,
+"color": "#b5532a"
+},
+"face_hair": {
+"type": "beard",
+"color": "#d9d9d9"
+}
+}
+},
+"dan_man": {
+"desc": "grown man, about 37",
+"kind": "man",
+"pool": "town",
+"spec": {
+"name": "dan_man",
+"like": "dad",
+"height": 1.13,
+"skin": "#e0b48c",
+"shirt": {
+"style": "sweater",
+"color": "#f72585"
+},
+"pants": {
+"style": "long",
+"color": "#5a3e2b"
+},
+"shoes": "#222222",
+"hair": {
+"from": "jax",
+"index": 0,
+"color": "#d9d9d9"
+},
+"face_hair": {
+"type": "goatee",
+"color": "#2b1d14"
+}
+}
+},
+"walt_man": {
+"desc": "grown man, about 28",
+"kind": "man",
+"pool": "town",
+"spec": {
+"name": "walt_man",
+"like": "dad",
+"height": 1.22,
+"skin": "#c68a5e",
+"shirt": {
+"style": "tee",
+"color": "#118ab2"
+},
+"pants": {
+"style": "long",
+"color": "#5a3e2b"
+},
+"shoes": "#f2f2f2",
+"hair": {
+"from": "remy",
+"index": 0,
+"color": "#5a3a22"
+},
+"hat": {
+"type": "cap",
+"color": "#1d3557"
+},
+"face_hair": {
+"type": "beard",
+"color": "#2b1d14"
+}
+}
+},
+"hank_man": {
+"desc": "grown man, about 40",
+"kind": "man",
+"pool": "town",
+"spec": {
+"name": "hank_man",
+"like": "dad",
+"height": 1.2,
+"skin": "#a86b44",
+"shirt": {
+"style": "polo",
+"color": "#70e000"
+},
+"pants": {
+"style": "long",
+"color": "#343a40"
+},
+"shoes": "#222222",
+"hair": {
+"from": "dad",
+"index": 0,
+"color": "#e8c46a"
+}
+}
+},
+"vic_man": {
+"desc": "grown man, about 30",
+"kind": "man",
+"pool": "town",
+"spec": {
+"name": "vic_man",
+"like": "dad",
+"height": 1.13,
+"skin": "#a86b44",
+"shirt": {
+"style": "hoodie",
+"color": "#f4a261"
+},
+"pants": {
+"style": "long",
+"color": "#22223b"
+},
+"shoes": "#2b2f3a",
+"hair": {
+"from": "doctor",
+"index": 0,
+"color": "#4a3020"
+}
+}
+},
+"otto_man": {
+"desc": "grown man, about 38",
+"kind": "man",
+"pool": "town",
+"spec": {
+"name": "otto_man",
+"like": "dad",
+"height": 1.17,
+"skin": "#e0b48c",
+"shirt": {
+"style": "polo",
+"color": "#4361ee"
+},
+"pants": {
+"style": "long",
+"color": "#6b5d4a"
+},
+"shoes": "#c0392b",
+"hair": {
+"from": "jax",
+"index": 0,
+"color": "#121212"
+},
+"face_hair": {
+"type": "beard",
+"color": "#d9d9d9"
+}
+}
+},
+"stan_man": {
+"desc": "grown man, about 46",
+"kind": "man",
+"pool": "town",
+"spec": {
+"name": "stan_man",
+"like": "dad",
+"height": 1.18,
+"skin": "#e0b48c",
+"shirt": {
+"style": "hoodie",
+"color": "#ef476f"
+},
+"pants": {
+"style": "long",
+"color": "#5a3e2b"
+},
+"shoes": "#222222",
+"hair": {
+"from": "kai",
+"index": 0,
+"color": "#121212"
+},
+"hat": {
+"type": "cap",
+"color": "#4a4e69"
+},
+"face_hair": {
+"type": "moustache",
+"color": "#5a3a22"
+}
+}
+},
+"ned_man": {
+"desc": "grown man, about 47",
+"kind": "man",
+"pool": "town",
+"spec": {
+"name": "ned_man",
+"like": "dad",
+"height": 1.11,
+"skin": "#d9a77a",
+"shirt": {
+"style": "sweater",
+"color": "#06d6a0"
+},
+"pants": {
+"style": "long",
+"color": "#2f3e46"
+},
+"shoes": "#5a3a22",
+"hair": {
+"from": "ben",
+"index": 0,
+"color": "#c9a24a"
+},
+"face_hair": {
+"type": "goatee",
+"color": "#5a3a22"
+}
+}
+},
+"carl_man": {
+"desc": "grown man, about 42",
+"kind": "man",
+"pool": "town",
+"spec": {
+"name": "carl_man",
+"like": "dad",
+"height": 1.22,
+"skin": "#e0b48c",
+"shirt": {
+"style": "hoodie",
+"color": "#06d6a0"
+},
+"pants": {
+"style": "long",
+"color": "#6b5d4a"
+},
+"shoes": "#2b2f3a",
+"hair": {
+"from": "jax",
+"index": 0,
+"color": "#e8c46a"
+},
+"hat": {
+"type": "cap",
+"color": "#e76f51"
+},
+"face_hair": {
+"type": "goatee",
+"color": "#121212"
+}
+}
+},
+"pete_man": {
+"desc": "grown man, about 44",
+"kind": "man",
+"pool": "town",
+"spec": {
+"name": "pete_man",
+"like": "dad",
+"height": 1.11,
+"skin": "#d9a77a",
+"shirt": {
+"style": "hoodie",
+"color": "#118ab2"
+},
+"pants": {
+"style": "long",
+"color": "#22223b"
+},
+"shoes": "#2b2f3a",
+"hair": {
+"from": "teacher",
+"index": 0,
+"color": "#1c1410"
+},
+"face_hair": {
+"type": "beard",
+"color": "#5a3a22"
+}
+}
+},
+"russ_man": {
+"desc": "grown man, about 39",
+"kind": "man",
+"pool": "town",
+"spec": {
+"name": "russ_man",
+"like": "dad",
+"height": 1.2,
+"skin": "#f2cfae",
+"shirt": {
+"style": "sweater",
+"color": "#457b9d"
+},
+"pants": {
+"style": "long",
+"color": "#1d3557"
+},
+"shoes": "#1d3557",
+"hair": {
+"from": "teacher",
+"index": 0,
+"color": "#121212"
+},
+"face_hair": {
+"type": "goatee",
+"color": "#5a3a22"
+}
+}
+},
+"gil_man": {
+"desc": "grown man, about 48",
+"kind": "man",
+"pool": "town",
+"spec": {
+"name": "gil_man",
+"like": "dad",
+"height": 1.14,
+"skin": "#f2cfae",
+"shirt": {
+"style": "tee",
+"color": "#457b9d"
+},
+"pants": {
+"style": "long",
+"color": "#5a3e2b"
+},
+"shoes": "#222222",
+"hair": {
+"from": "dad",
+"index": 0,
+"color": "#1c1410"
+},
+"hat": {
+"type": "flatcap",
+"color": "#fb5607"
+},
+"face_hair": {
+"type": "moustache",
+"color": "#121212"
+}
+}
+},
+"abe_man": {
+"desc": "grown man, about 29",
+"kind": "man",
+"pool": "town",
+"spec": {
+"name": "abe_man",
+"like": "dad",
+"height": 1.21,
+"skin": "#ecc29c",
+"shirt": {
+"style": "tee",
+"color": "#ffd166"
+},
+"pants": {
+"style": "long",
+"color": "#4a4e69"
+},
+"shoes": "#1d3557",
+"hair": {
+"from": "remy",
+"index": 0,
+"color": "#1c1410"
+},
+"hat": {
+"type": "flatcap",
+"color": "#457b9d"
+},
+"face_hair": {
+"type": "beard",
+"color": "#5a3a22"
+}
+}
+},
+"fritz_man": {
+"desc": "grown man, about 45",
+"kind": "man",
+"pool": "town",
+"spec": {
+"name": "fritz_man",
+"like": "dad",
+"height": 1.15,
+"skin": "#f6dcc0",
+"shirt": {
+"style": "sweater",
+"color": "#f4a261"
+},
+"pants": {
+"style": "long",
+"color": "#343a40"
+},
+"shoes": "#222222",
+"hair": {
+"from": "principal",
+"index": 0,
+"color": "#121212"
+},
+"face_hair": {
+"type": "goatee",
+"color": "#d9d9d9"
+}
+}
+},
+"ruth_woman": {
+"desc": "grown woman, about 44",
+"kind": "woman",
+"pool": "town",
+"spec": {
+"name": "ruth_woman",
+"like": "mom",
+"height": 1.06,
+"skin": "#f2cfae",
+"shirt": {
+"style": "tee",
+"color": "#ffd166"
+},
+"pants": {
+"style": "long",
+"color": "#2f3e46"
+},
+"shoes": "#2b2f3a",
+"hair": {
+"from": "nora",
+"index": 0,
+"color": "#8a5a2b"
+},
+"hat": {
+"type": "beret",
+"color": "#80ed99"
+}
+}
+},
+"gwen_woman": {
+"desc": "grown woman, about 29",
+"kind": "woman",
+"pool": "town",
+"spec": {
+"name": "gwen_woman",
+"like": "mom",
+"height": 1.13,
+"skin": "#ecc29c",
+"shirt": {
+"style": "hoodie",
+"color": "#00b4d8"
+},
+"pants": {
+"style": "long",
+"color": "#1d3557"
+},
+"shoes": "#5a3a22",
+"hair": {
+"from": "lily",
+"index": 0,
+"color": "#c9a24a"
+}
+}
+},
+"mae_woman": {
+"desc": "grown woman, about 43",
+"kind": "woman",
+"pool": "town",
+"spec": {
+"name": "mae_woman",
+"like": "mom",
+"height": 1.06,
+"skin": "#a86b44",
+"shirt": {
+"style": "vest",
+"color": "#f4a261",
+"under": "#f0f0f0"
+},
+"pants": {
+"style": "long",
+"color": "#1d3557"
+},
+"shoes": "#222222",
+"hair": {
+"from": "grandma",
+"index": 0,
+"color": "#4a3020"
+},
+"hat": {
+"type": "bucket",
+"color": "#4361ee"
+}
+}
+},
+"dot_woman": {
+"desc": "grown woman, about 48",
+"kind": "woman",
+"pool": "town",
+"spec": {
+"name": "dot_woman",
+"like": "mom",
+"height": 1.13,
+"skin": "#e0b48c",
+"shirt": {
+"style": "tee",
+"color": "#f4a261"
+},
+"pants": {
+"style": "long",
+"color": "#4a4e69"
+},
+"shoes": "#c0392b",
+"hair": {
+"from": "skye",
+"index": 0,
+"color": "#2b1d14"
+}
+}
+},
+"nina_woman": {
+"desc": "grown woman, about 40",
+"kind": "woman",
+"pool": "town",
+"spec": {
+"name": "nina_woman",
+"like": "mom",
+"height": 1.06,
+"skin": "#7b4a2e",
+"shirt": {
+"style": "hoodie",
+"color": "#4361ee"
+},
+"pants": {
+"style": "long",
+"color": "#3d405b"
+},
+"shoes": "#222222",
+"hair": {
+"from": "mia",
+"index": 0,
+"color": "#e8c46a"
+},
+"hat": {
+"type": "beret",
+"color": "#3d405b"
+}
+}
+},
+"vera_woman": {
+"desc": "grown woman, about 45",
+"kind": "woman",
+"pool": "town",
+"spec": {
+"name": "vera_woman",
+"like": "mom",
+"height": 1.14,
+"skin": "#a86b44",
+"shirt": {
+"style": "hoodie",
+"color": "#ef476f"
+},
+"pants": {
+"style": "long",
+"color": "#2b2d42"
+},
+"shoes": "#2b2f3a",
+"hair": {
+"from": "nora",
+"index": 0,
+"color": "#b5532a"
+}
+}
+},
+"lena_woman": {
+"desc": "grown woman, about 45",
+"kind": "woman",
+"pool": "town",
+"spec": {
+"name": "lena_woman",
+"like": "mom",
+"height": 1.08,
+"skin": "#a86b44",
+"shirt": {
+"style": "vest",
+"color": "#8338ec",
+"under": "#f0f0f0"
+},
+"pants": {
+"style": "long",
+"color": "#343a40"
+},
+"shoes": "#2b2f3a",
+"hair": {
+"from": "mom",
+"index": 0,
+"color": "#d9d9d9"
+}
+}
+},
+"opal_woman": {
+"desc": "grown woman, about 51",
+"kind": "woman",
+"pool": "town",
+"spec": {
+"name": "opal_woman",
+"like": "mom",
+"height": 1.08,
+"skin": "#f6dcc0",
+"shirt": {
+"style": "polo",
+"color": "#118ab2"
+},
+"pants": {
+"style": "long",
+"color": "#22223b"
+},
+"shoes": "#5a3a22",
+"hair": {
+"from": "mom",
+"index": 0,
+"color": "#c9a24a"
+},
+"hat": {
+"type": "beret",
+"color": "#00b4d8"
+}
+}
+},
+"iris_woman": {
+"desc": "grown woman, about 33",
+"kind": "woman",
+"pool": "town",
+"spec": {
+"name": "iris_woman",
+"like": "mom",
+"height": 1.13,
+"skin": "#f6dcc0",
+"shirt": {
+"style": "vest",
+"color": "#2a9d8f",
+"under": "#f0f0f0"
+},
+"pants": {
+"style": "long",
+"color": "#2b2d42"
+},
+"shoes": "#1d3557",
+"hair": {
+"from": "mia",
+"index": 0,
+"color": "#4a3020"
+}
+}
+},
+"pam_woman": {
+"desc": "grown woman, about 46",
+"kind": "woman",
+"pool": "town",
+"spec": {
+"name": "pam_woman",
+"like": "mom",
+"height": 1.13,
+"skin": "#f6dcc0",
+"shirt": {
+"style": "polo",
+"color": "#ef476f"
+},
+"pants": {
+"style": "long",
+"color": "#1d3557"
+},
+"shoes": "#1d3557",
+"hair": {
+"from": "mia",
+"index": 0,
+"color": "#b5532a"
+}
+}
+},
+"rita_woman": {
+"desc": "grown woman, about 44",
+"kind": "woman",
+"pool": "town",
+"spec": {
+"name": "rita_woman",
+"like": "mom",
+"height": 1.13,
+"skin": "#ecc29c",
+"shirt": {
+"style": "sweater",
+"color": "#2a9d8f"
+},
+"pants": {
+"style": "long",
+"color": "#2b2d42"
+},
+"shoes": "#5a3a22",
+"hair": {
+"from": "mom",
+"index": 0,
+"color": "#b5532a"
+}
+}
+},
+"ada_woman": {
+"desc": "grown woman, about 45",
+"kind": "woman",
+"pool": "town",
+"spec": {
+"name": "ada_woman",
+"like": "mom",
+"height": 1.13,
+"skin": "#7b4a2e",
+"shirt": {
+"style": "tee",
+"color": "#8338ec"
+},
+"pants": {
+"style": "long",
+"color": "#264653"
+},
+"shoes": "#1d3557",
+"hair": {
+"from": "nora",
+"index": 0,
+"color": "#c9a24a"
+}
+}
+},
+"beth_woman": {
+"desc": "grown woman, about 42",
+"kind": "woman",
+"pool": "town",
+"spec": {
+"name": "beth_woman",
+"like": "mom",
+"height": 1.12,
+"skin": "#a86b44",
+"shirt": {
+"style": "vest",
+"color": "#f4a261",
+"under": "#f0f0f0"
+},
+"pants": {
+"style": "long",
+"color": "#343a40"
+},
+"shoes": "#f2f2f2",
+"hair": {
+"from": "grandma",
+"index": 0,
+"color": "#b5532a"
+}
+}
+},
+"cora_woman": {
+"desc": "grown woman, about 32",
+"kind": "woman",
+"pool": "town",
+"spec": {
+"name": "cora_woman",
+"like": "mom",
+"height": 1.13,
+"skin": "#d9a77a",
+"shirt": {
+"style": "polo",
+"color": "#e76f51"
+},
+"pants": {
+"style": "long",
+"color": "#3d405b"
+},
+"shoes": "#1d3557",
+"hair": {
+"from": "zoe",
+"index": 0,
+"color": "#2b1d14"
+},
+"hat": {
+"type": "beret",
+"color": "#4a4e69"
+}
+}
+},
+"pops": {
+"desc": "old grandpa, grey hair",
+"kind": "senior",
+"pool": "town",
+"spec": {
+"name": "pops",
+"like": "dad",
+"height": 1.04,
+"skin": "#f6dcc0",
+"shirt": {
+"style": "sweater",
+"color": "#9d4edd"
+},
+"pants": {
+"style": "long",
+"color": "#2f3e46"
+},
+"shoes": "#2b2f3a",
+"hair": {
+"from": "ben",
+"index": 0,
+"color": "#d9d9d9"
+}
+}
+},
+"gramps": {
+"desc": "old grandpa, grey hair",
+"kind": "senior",
+"pool": "town",
+"spec": {
+"name": "gramps",
+"like": "dad",
+"height": 1.02,
+"skin": "#f6dcc0",
+"shirt": {
+"style": "vest",
+"color": "#ef476f",
+"under": "#f0f0f0"
+},
+"pants": {
+"style": "long",
+"color": "#343a40"
+},
+"shoes": "#f2f2f2",
+"hair": {
+"from": "teacher",
+"index": 0,
+"color": "#d9d9d9"
+},
+"face_hair": {
+"type": "beard",
+"color": "#2b1d14"
+}
+}
+},
+"old_walt": {
+"desc": "old grandpa, grey hair",
+"kind": "senior",
+"pool": "town",
+"spec": {
+"name": "old_walt",
+"like": "dad",
+"height": 1.05,
+"skin": "#f6dcc0",
+"shirt": {
+"style": "sweater",
+"color": "#00b4d8"
+},
+"pants": {
+"style": "long",
+"color": "#1d3557"
+},
+"shoes": "#1d3557",
+"hair": {
+"from": "principal",
+"index": 0,
+"color": "#d9d9d9"
+}
+}
+},
+"nana": {
+"desc": "old grandma, grey hair",
+"kind": "senior",
+"pool": "town",
+"spec": {
+"name": "nana",
+"like": "mom",
+"height": 1.0,
+"skin": "#c68a5e",
+"shirt": {
+"style": "sweater",
+"color": "#ef476f"
+},
+"pants": {
+"style": "long",
+"color": "#2f3e46"
+},
+"shoes": "#1d3557",
+"hair": {
+"from": "lily",
+"index": 0,
+"color": "#d9d9d9"
+}
+}
+},
+"granny_may": {
+"desc": "old grandma, grey hair",
+"kind": "senior",
+"pool": "town",
+"spec": {
+"name": "granny_may",
+"like": "mom",
+"height": 0.99,
+"skin": "#e0b48c",
+"shirt": {
+"style": "vest",
+"color": "#ffd166",
+"under": "#f0f0f0"
+},
+"pants": {
+"style": "long",
+"color": "#22223b"
+},
+"shoes": "#2b2f3a",
+"hair": {
+"from": "mom",
+"index": 0,
+"color": "#d9d9d9"
+}
+}
+},
+"old_bea": {
+"desc": "old grandma, grey hair",
+"kind": "senior",
+"pool": "town",
+"spec": {
+"name": "old_bea",
+"like": "mom",
+"height": 1.0,
+"skin": "#e0b48c",
+"shirt": {
+"style": "vest",
+"color": "#3a86ff",
+"under": "#f0f0f0"
+},
+"pants": {
+"style": "long",
+"color": "#3d405b"
+},
+"shoes": "#c0392b",
+"hair": {
+"from": "zoe",
+"index": 0,
+"color": "#d9d9d9"
+}
+}
+},
+"mayor_pearl": {
+"desc": "the mayor, fancy suit",
+"kind": "job",
+"pool": "town",
+"spec": {
+"name": "mayor_pearl",
+"like": "mom",
+"height": 1.17,
+"skin": "#ecc29c",
+"shirt": {
+"style": "suit",
+"color": "#7b2d8e",
+"under": "#f0f0f0"
+},
+"pants": {
+"style": "long",
+"color": "#2f3e46"
+},
+"shoes": "#c0392b",
+"hair": {
+"from": "zoe",
+"index": 0,
+"color": "#2b1d14"
+}
+}
+},
+"mayor_boone": {
+"desc": "the mayor, fancy suit",
+"kind": "job",
+"pool": "town",
+"spec": {
+"name": "mayor_boone",
+"like": "dad",
+"height": 1.19,
+"skin": "#f2cfae",
+"shirt": {
+"style": "suit",
+"color": "#264653",
+"under": "#f0f0f0"
+},
+"pants": {
+"style": "long",
+"color": "#264653"
+},
+"shoes": "#1d3557",
+"hair": {
+"from": "red",
+"index": 1,
+"color": "#121212"
+},
+"face_hair": {
+"type": "moustache",
+"color": "#d9d9d9"
+}
+}
+},
+"sheriff_dale": {
+"desc": "town sheriff, police hat",
+"kind": "job",
+"pool": "town",
+"spec": {
+"name": "sheriff_dale",
+"like": "dad",
+"height": 1.09,
+"skin": "#c68a5e",
+"shirt": {
+"style": "polo",
+"color": "#3d405b"
+},
+"pants": {
+"style": "long",
+"color": "#343a40"
+},
+"shoes": "#f2f2f2",
+"hair": {
+"from": "ben",
+"index": 0,
+"color": "#2b1d14"
+},
+"hat": {
+"type": "police",
+"color": "#4a4e69"
+},
+"face_hair": {
+"type": "moustache",
+"color": "#d9d9d9"
+}
+}
+},
+"officer_kim": {
+"desc": "police officer, police hat",
+"kind": "job",
+"pool": "town",
+"spec": {
+"name": "officer_kim",
+"like": "mom",
+"height": 1.09,
+"skin": "#ecc29c",
+"shirt": {
+"style": "polo",
+"color": "#1d3557"
+},
+"pants": {
+"style": "long",
+"color": "#5a3e2b"
+},
+"shoes": "#222222",
+"hair": {
+"from": "zoe",
+"index": 0,
+"color": "#121212"
+},
+"hat": {
+"type": "police",
+"color": "#5a3e2b"
+}
+}
+},
+"chef_gus": {
+"desc": "chef, big white hat",
+"kind": "job",
+"pool": "town",
+"spec": {
+"name": "chef_gus",
+"like": "dad",
+"height": 1.14,
+"skin": "#e0b48c",
+"shirt": {
+"style": "apron",
+"color": "#f0f0f0",
+"under": "#f0f0f0"
+},
+"pants": {
+"style": "long",
+"color": "#6b5d4a"
+},
+"shoes": "#c0392b",
+"hair": {
+"from": "red",
+"index": 1,
+"color": "#121212"
+},
+"hat": {
+"type": "chef",
+"color": "#6b5d4a"
+},
+"face_hair": {
+"type": "moustache",
+"color": "#d9d9d9"
+}
+}
+},
+"baker_rosa": {
+"desc": "baker, apron",
+"kind": "job",
+"pool": "town",
+"spec": {
+"name": "baker_rosa",
+"like": "mom",
+"height": 1.15,
+"skin": "#d9a77a",
+"shirt": {
+"style": "apron",
+"color": "#f4a261",
+"under": "#f0f0f0"
+},
+"pants": {
+"style": "long",
+"color": "#2b2d42"
+},
+"shoes": "#f2f2f2",
+"hair": {
+"from": "mia",
+"index": 0,
+"color": "#121212"
+}
+}
+},
+"builder_bo": {
+"desc": "construction worker, hard hat",
+"kind": "job",
+"pool": "town",
+"spec": {
+"name": "builder_bo",
+"like": "dad",
+"height": 1.18,
+"skin": "#e0b48c",
+"shirt": {
+"style": "vest",
+"color": "#fb5607",
+"under": "#f0f0f0"
+},
+"pants": {
+"style": "long",
+"color": "#1d3557"
+},
+"shoes": "#c0392b",
+"hair": {
+"from": "red",
+"index": 1,
+"color": "#b5532a"
+},
+"hat": {
+"type": "hardhat",
+"color": "#3d405b"
+}
+}
+},
+"builder_jo": {
+"desc": "construction worker, hard hat",
+"kind": "job",
+"pool": "town",
+"spec": {
+"name": "builder_jo",
+"like": "mom",
+"height": 1.2,
+"skin": "#f2cfae",
+"shirt": {
+"style": "vest",
+"color": "#ffbe0b",
+"under": "#f0f0f0"
+},
+"pants": {
+"style": "long",
+"color": "#2f3e46"
+},
+"shoes": "#5a3a22",
+"hair": {
+"from": "grandma",
+"index": 0,
+"color": "#e8c46a"
+},
+"hat": {
+"type": "hardhat",
+"color": "#8338ec"
+}
+}
+},
+"doc_ellis": {
+"desc": "doctor, white coat",
+"kind": "job",
+"pool": "town",
+"spec": {
+"name": "doc_ellis",
+"like": "dad",
+"height": 1.14,
+"skin": "#c68a5e",
+"shirt": {
+"style": "suit",
+"color": "#f0f0f0",
+"under": "#f0f0f0"
+},
+"pants": {
+"style": "long",
+"color": "#6b5d4a"
+},
+"shoes": "#f2f2f2",
+"hair": {
+"from": "remy",
+"index": 0,
+"color": "#c9a24a"
+}
+}
+},
+"doc_amara": {
+"desc": "doctor, white coat",
+"kind": "job",
+"pool": "town",
+"spec": {
+"name": "doc_amara",
+"like": "mom",
+"height": 1.15,
+"skin": "#f6dcc0",
+"shirt": {
+"style": "suit",
+"color": "#f0f0f0",
+"under": "#f0f0f0"
+},
+"pants": {
+"style": "long",
+"color": "#1d3557"
+},
+"shoes": "#2b2f3a",
+"hair": {
+"from": "grandma",
+"index": 0,
+"color": "#b5532a"
+}
+}
+},
+"teacher_ms_lin": {
+"desc": "teacher, cardigan",
+"kind": "job",
+"pool": "town",
+"spec": {
+"name": "teacher_ms_lin",
+"like": "mom",
+"height": 1.18,
+"skin": "#e0b48c",
+"shirt": {
+"style": "sweater",
+"color": "#2a9d8f"
+},
+"pants": {
+"style": "long",
+"color": "#5a3e2b"
+},
+"shoes": "#222222",
+"hair": {
+"from": "nora",
+"index": 0,
+"color": "#1c1410"
+}
+}
+},
+"teacher_mr_kay": {
+"desc": "teacher, sweater vest",
+"kind": "job",
+"pool": "town",
+"spec": {
+"name": "teacher_mr_kay",
+"like": "dad",
+"height": 1.17,
+"skin": "#ecc29c",
+"shirt": {
+"style": "vest",
+"color": "#457b9d",
+"under": "#f0f0f0"
+},
+"pants": {
+"style": "long",
+"color": "#22223b"
+},
+"shoes": "#5a3a22",
+"hair": {
+"from": "red",
+"index": 1,
+"color": "#b5532a"
+},
+"face_hair": {
+"type": "goatee",
+"color": "#d9d9d9"
+}
+}
+},
+"farmer_clay": {
+"desc": "farmer, bucket hat",
+"kind": "job",
+"pool": "town",
+"spec": {
+"name": "farmer_clay",
+"like": "dad",
+"height": 1.11,
+"skin": "#c68a5e",
+"shirt": {
+"style": "vest",
+"color": "#70e000",
+"under": "#f0f0f0"
+},
+"pants": {
+"style": "long",
+"color": "#5a3e2b"
+},
+"shoes": "#1d3557",
+"hair": {
+"from": "dad",
+"index": 0,
+"color": "#b5532a"
+},
+"hat": {
+"type": "bucket",
+"color": "#00b4d8"
+},
+"face_hair": {
+"type": "beard",
+"color": "#5a3a22"
+}
+}
+},
+"farmer_hope": {
+"desc": "farmer, bucket hat",
+"kind": "job",
+"pool": "town",
+"spec": {
+"name": "farmer_hope",
+"like": "mom",
+"height": 1.15,
+"skin": "#a86b44",
+"shirt": {
+"style": "polo",
+"color": "#e76f51"
+},
+"pants": {
+"style": "long",
+"color": "#6b5d4a"
+},
+"shoes": "#222222",
+"hair": {
+"from": "lily",
+"index": 0,
+"color": "#4a3020"
+},
+"hat": {
+"type": "bucket",
+"color": "#2f3e46"
+}
+}
+},
+"mechanic_ray": {
+"desc": "mechanic, grease-stained overalls look",
+"kind": "job",
+"pool": "town",
+"spec": {
+"name": "mechanic_ray",
+"like": "dad",
+"height": 1.14,
+"skin": "#c68a5e",
+"shirt": {
+"style": "vest",
+"color": "#4361ee",
+"under": "#f0f0f0"
+},
+"pants": {
+"style": "long",
+"color": "#2f3e46"
+},
+"shoes": "#f2f2f2",
+"hair": {
+"from": "teacher",
+"index": 0,
+"color": "#1c1410"
+},
+"hat": {
+"type": "cap",
+"color": "#2f3e46"
+},
+"face_hair": {
+"type": "moustache",
+"color": "#5a3a22"
+}
+}
+},
+"mailman_ned": {
+"desc": "mail carrier, cap",
+"kind": "job",
+"pool": "town",
+"spec": {
+"name": "mailman_ned",
+"like": "dad",
+"height": 1.18,
+"skin": "#d9a77a",
+"shirt": {
+"style": "polo",
+"color": "#118ab2"
+},
+"pants": {
+"style": "long",
+"color": "#2f3e46"
+},
+"shoes": "#c0392b",
+"hair": {
+"from": "jax",
+"index": 0,
+"color": "#1c1410"
+},
+"hat": {
+"type": "cap",
+"color": "#f4a261"
+}
+}
+},
+"janitor_lou": {
+"desc": "school janitor, cap",
+"kind": "job",
+"pool": "town",
+"spec": {
+"name": "janitor_lou",
+"like": "dad",
+"height": 1.18,
+"skin": "#e0b48c",
+"shirt": {
+"style": "polo",
+"color": "#5a3e2b"
+},
+"pants": {
+"style": "long",
+"color": "#22223b"
+},
+"shoes": "#1d3557",
+"hair": {
+"from": "teacher",
+"index": 0,
+"color": "#4a3020"
+},
+"hat": {
+"type": "flatcap",
+"color": "#06d6a0"
+},
+"face_hair": {
+"type": "moustache",
+"color": "#121212"
+}
+}
+},
+"lunch_lady_flo": {
+"desc": "lunch lady, apron",
+"kind": "job",
+"pool": "town",
+"spec": {
+"name": "lunch_lady_flo",
+"like": "mom",
+"height": 1.13,
+"skin": "#f2cfae",
+"shirt": {
+"style": "apron",
+"color": "#ef476f",
+"under": "#f0f0f0"
+},
+"pants": {
+"style": "long",
+"color": "#1d3557"
+},
+"shoes": "#2b2f3a",
+"hair": {
+"from": "skye",
+"index": 0,
+"color": "#4a3020"
+}
+}
+},
+"principal_stern": {
+"desc": "strict principal, suit",
+"kind": "job",
+"pool": "town",
+"spec": {
+"name": "principal_stern",
+"like": "dad",
+"height": 1.13,
+"skin": "#a86b44",
+"shirt": {
+"style": "suit",
+"color": "#343a40",
+"under": "#f0f0f0"
+},
+"pants": {
+"style": "long",
+"color": "#4a4e69"
+},
+"shoes": "#1d3557",
+"hair": {
+"from": "dad",
+"index": 0,
+"color": "#121212"
+}
+}
+},
+"librarian_ola": {
+"desc": "librarian, cardigan",
+"kind": "job",
+"pool": "town",
+"spec": {
+"name": "librarian_ola",
+"like": "mom",
+"height": 1.1,
+"skin": "#ecc29c",
+"shirt": {
+"style": "sweater",
+"color": "#8338ec"
+},
+"pants": {
+"style": "long",
+"color": "#2f3e46"
+},
+"shoes": "#1d3557",
+"hair": {
+"from": "mom",
+"index": 0,
+"color": "#5a3a22"
+},
+"hat": {
+"type": "beret",
+"color": "#343a40"
+}
+}
+},
+"fire_chief_dax": {
+"desc": "fire chief, red jacket",
+"kind": "job",
+"pool": "town",
+"spec": {
+"name": "fire_chief_dax",
+"like": "dad",
+"height": 1.18,
+"skin": "#7b4a2e",
+"shirt": {
+"style": "vest",
+"color": "#e63946",
+"under": "#f0f0f0"
+},
+"pants": {
+"style": "long",
+"color": "#5a3e2b"
+},
+"shoes": "#2b2f3a",
+"hair": {
+"from": "jax",
+"index": 0,
+"color": "#5a3a22"
+},
+"hat": {
+"type": "hardhat",
+"color": "#343a40"
+},
+"face_hair": {
+"type": "moustache",
+"color": "#5a3a22"
+}
+}
+},
+"pizza_pete": {
+"desc": "pizza deliverer, cap",
+"kind": "job",
+"pool": "town",
+"spec": {
+"name": "pizza_pete",
+"like": "dad",
+"height": 1.13,
+"skin": "#f6dcc0",
+"shirt": {
+"style": "polo",
+"color": "#e63946"
+},
+"pants": {
+"style": "long",
+"color": "#22223b"
+},
+"shoes": "#f2f2f2",
+"hair": {
+"from": "ben",
+"index": 0,
+"color": "#e8c46a"
+},
+"hat": {
+"type": "cap",
+"color": "#1d3557"
+}
+}
+},
+"wizard_merlo": {
+"desc": "town wizard, long beard, purple robe look",
+"kind": "job",
+"pool": "town",
+"spec": {
+"name": "wizard_merlo",
+"like": "dad",
+"height": 1.1,
+"skin": "#a86b44",
+"shirt": {
+"style": "sweater",
+"color": "#8338ec"
+},
+"pants": {
+"style": "long",
+"color": "#1d3557"
+},
+"shoes": "#1d3557",
+"hair": {
+"from": "remy",
+"index": 0,
+"color": "#b5532a"
+},
+"hat": {
+"type": "beret",
+"color": "#70e000"
+},
+"face_hair": {
+"type": "beard",
+"color": "#121212"
+}
+}
+},
+"scientist_dr_ping": {
+"desc": "scientist, white coat",
+"kind": "job",
+"pool": "town",
+"spec": {
+"name": "scientist_dr_ping",
+"like": "mom",
+"height": 1.1,
+"skin": "#e0b48c",
+"shirt": {
+"style": "suit",
+"color": "#f0f0f0",
+"under": "#f0f0f0"
+},
+"pants": {
+"style": "long",
+"color": "#1d3557"
+},
+"shoes": "#c0392b",
+"hair": {
+"from": "grandma",
+"index": 0,
+"color": "#e8c46a"
+}
+}
+},
+"big_boss_dad": {
+"desc": "HUGE super-strong silent dad, very tall and wide, beard",
+"kind": "dad",
+"pool": "gorilla",
+"spec": {
+"name": "big_boss_dad",
+"like": "dad",
+"height": 1.34,
+"skin": "#e0b48c",
+"shirt": {
+"style": "vest",
+"color": "#e63946",
+"under": "#f0f0f0"
+},
+"pants": {
+"style": "long",
+"color": "#3d405b"
+},
+"shoes": "#222222",
+"hair": {
+"from": "teacher",
+"index": 0,
+"color": "#5a3a22"
+},
+"face_hair": {
+"type": "beard",
+"color": "#2b1d14"
+}
+}
+},
+"rex_dad": {
+"desc": "HUGE super-strong silent dad, very tall and wide, beard",
+"kind": "dad",
+"pool": "gorilla",
+"spec": {
+"name": "rex_dad",
+"like": "dad",
+"height": 1.36,
+"skin": "#7b4a2e",
+"shirt": {
+"style": "hoodie",
+"color": "#264653"
+},
+"pants": {
+"style": "long",
+"color": "#2b2d42"
+},
+"shoes": "#1d3557",
+"hair": {
+"from": "doctor",
+"index": 0,
+"color": "#121212"
+},
+"face_hair": {
+"type": "goatee",
+"color": "#5a3a22"
+}
+}
+},
+"tank_dad": {
+"desc": "HUGE super-strong silent dad, very tall and wide, beard",
+"kind": "dad",
+"pool": "gorilla",
+"spec": {
+"name": "tank_dad",
+"like": "dad",
+"height": 1.38,
+"skin": "#7b4a2e",
+"shirt": {
+"style": "tee",
+"color": "#ffbe0b"
+},
+"pants": {
+"style": "long",
+"color": "#2b2d42"
+},
+"shoes": "#1d3557",
+"hair": {
+"from": "remy",
+"index": 0,
+"color": "#5a3a22"
+},
+"face_hair": {
+"type": "beard",
+"color": "#121212"
+}
+}
+},
+"moose_dad": {
+"desc": "HUGE super-strong silent dad, very tall and wide, beard",
+"kind": "dad",
+"pool": "gorilla",
+"spec": {
+"name": "moose_dad",
+"like": "dad",
+"height": 1.4,
+"skin": "#f2cfae",
+"shirt": {
+"style": "hoodie",
+"color": "#3a86ff"
+},
+"pants": {
+"style": "long",
+"color": "#343a40"
+},
+"shoes": "#1d3557",
+"hair": {
+"from": "remy",
+"index": 0,
+"color": "#2b1d14"
+},
+"face_hair": {
+"type": "goatee",
+"color": "#2b1d14"
+}
+}
+},
+"slipper_mom": {
+"desc": "mom with a very serious face, small but scary",
+"kind": "mom",
+"pool": "gorilla",
+"spec": {
+"name": "slipper_mom",
+"like": "mom",
+"height": 1.07,
+"skin": "#ecc29c",
+"shirt": {
+"style": "tee",
+"color": "#f72585"
+},
+"pants": {
+"style": "long",
+"color": "#5a3e2b"
+},
+"shoes": "#5a3a22",
+"hair": {
+"from": "tess",
+"index": 0,
+"color": "#1c1410"
+}
+}
+},
+"boss_mom": {
+"desc": "mom with a very serious face, small but scary",
+"kind": "mom",
+"pool": "gorilla",
+"spec": {
+"name": "boss_mom",
+"like": "mom",
+"height": 1.06,
+"skin": "#f6dcc0",
+"shirt": {
+"style": "tee",
+"color": "#06d6a0"
+},
+"pants": {
+"style": "long",
+"color": "#6b5d4a"
+},
+"shoes": "#222222",
+"hair": {
+"from": "mia",
+"index": 0,
+"color": "#d9d9d9"
+}
+}
+},
+"fierce_mom": {
+"desc": "mom with a very serious face, small but scary",
+"kind": "mom",
+"pool": "gorilla",
+"spec": {
+"name": "fierce_mom",
+"like": "mom",
+"height": 1.08,
+"skin": "#e0b48c",
+"shirt": {
+"style": "sweater",
+"color": "#9d4edd"
+},
+"pants": {
+"style": "long",
+"color": "#22223b"
+},
+"shoes": "#222222",
+"hair": {
+"from": "nora",
+"index": 0,
+"color": "#d9d9d9"
+}
+}
+},
+"calm_mom": {
+"desc": "mom with a very serious face, small but scary",
+"kind": "mom",
+"pool": "gorilla",
+"spec": {
+"name": "calm_mom",
+"like": "mom",
+"height": 1.06,
+"skin": "#ecc29c",
+"shirt": {
+"style": "apron",
+"color": "#ffd166",
+"under": "#f0f0f0"
+},
+"pants": {
+"style": "long",
+"color": "#2f3e46"
+},
+"shoes": "#222222",
+"hair": {
+"from": "mom",
+"index": 0,
+"color": "#b5532a"
+}
+}
+},
+"bro_chip": {
+"desc": "kid in the family (brother, sister or the narrator)",
+"kind": "kid",
+"pool": "gorilla",
+"spec": {
+"name": "bro_chip",
+"like": "ben",
+"height": 0.93,
+"skin": "#7b4a2e",
+"shirt": {
+"style": "tee",
+"color": "#e76f51"
+},
+"pants": {
+"style": "long",
+"color": "#1d3557"
+},
+"shoes": "#1d3557",
+"hair": {
+"from": "dad",
+"index": 0,
+"color": "#8a5a2b"
+},
+"hat": {
+"type": "beanie",
+"color": "#70e000"
+}
+}
+},
+"bro_dash": {
+"desc": "kid in the family (brother, sister or the narrator)",
+"kind": "kid",
+"pool": "gorilla",
+"spec": {
+"name": "bro_dash",
+"like": "ben",
+"height": 0.96,
+"skin": "#a86b44",
+"shirt": {
+"style": "hoodie",
+"color": "#e76f51"
+},
+"pants": {
+"style": "long",
+"color": "#22223b"
+},
+"shoes": "#5a3a22",
+"hair": {
+"from": "ben",
+"index": 0,
+"color": "#c9a24a"
+},
+"hat": {
+"type": "beanie",
+"color": "#ff006e"
+}
+}
+},
+"bro_nico": {
+"desc": "kid in the family (brother, sister or the narrator)",
+"kind": "kid",
+"pool": "gorilla",
+"spec": {
+"name": "bro_nico",
+"like": "ben",
+"height": 0.9,
+"skin": "#f2cfae",
+"shirt": {
+"style": "tee",
+"color": "#00b4d8"
+},
+"pants": {
+"style": "long",
+"color": "#264653"
+},
+"shoes": "#f2f2f2",
+"hair": {
+"from": "dad",
+"index": 0,
+"color": "#4a3020"
+},
+"hat": {
+"type": "cap",
+"color": "#06d6a0"
+}
+}
+},
+"sis_lulu": {
+"desc": "kid in the family (brother, sister or the narrator)",
+"kind": "kid",
+"pool": "gorilla",
+"spec": {
+"name": "sis_lulu",
+"like": "mia",
+"height": 0.92,
+"skin": "#f2cfae",
+"shirt": {
+"style": "sweater",
+"color": "#f72585"
+},
+"pants": {
+"style": "long",
+"color": "#264653"
+},
+"shoes": "#f2f2f2",
+"hair": {
+"from": "skye",
+"index": 0,
+"color": "#121212"
+}
+}
+},
+"sis_pip": {
+"desc": "kid in the family (brother, sister or the narrator)",
+"kind": "kid",
+"pool": "gorilla",
+"spec": {
+"name": "sis_pip",
+"like": "mia",
+"height": 0.88,
+"skin": "#e0b48c",
+"shirt": {
+"style": "hoodie",
+"color": "#ef476f"
+},
+"pants": {
+"style": "long",
+"color": "#3d405b"
+},
+"shoes": "#222222",
+"hair": {
+"from": "nora",
+"index": 0,
+"color": "#c9a24a"
+},
+"hat": {
+"type": "beret",
+"color": "#ff006e"
+}
+}
+},
+"sis_mimi": {
+"desc": "kid in the family (brother, sister or the narrator)",
+"kind": "kid",
+"pool": "gorilla",
+"spec": {
+"name": "sis_mimi",
+"like": "mia",
+"height": 0.95,
+"skin": "#e0b48c",
+"shirt": {
+"style": "sweater",
+"color": "#ff006e"
+},
+"pants": {
+"style": "long",
+"color": "#343a40"
+},
+"shoes": "#1d3557",
+"hair": {
+"from": "nora",
+"index": 0,
+"color": "#e8c46a"
+},
+"hat": {
+"type": "beret",
+"color": "#9d4edd"
+}
+}
+},
+"narrator_ty": {
+"desc": "kid in the family (brother, sister or the narrator)",
+"kind": "kid",
+"pool": "gorilla",
+"spec": {
+"name": "narrator_ty",
+"like": "ben",
+"height": 0.94,
+"skin": "#7b4a2e",
+"shirt": {
+"style": "tee",
+"color": "#3a86ff"
+},
+"pants": {
+"style": "long",
+"color": "#22223b"
+},
+"shoes": "#1d3557",
+"hair": {
+"from": "dex",
+"index": 0,
+"color": "#b5532a"
+},
+"hat": {
+"type": "cap",
+"color": "#4361ee"
+}
+}
+},
+"narrator_zia": {
+"desc": "kid in the family (brother, sister or the narrator)",
+"kind": "kid",
+"pool": "gorilla",
+"spec": {
+"name": "narrator_zia",
+"like": "mia",
+"height": 0.93,
+"skin": "#c68a5e",
+"shirt": {
+"style": "tee",
+"color": "#118ab2"
+},
+"pants": {
+"style": "long",
+"color": "#3d405b"
+},
+"shoes": "#5a3a22",
+"hair": {
+"from": "skye",
+"index": 0,
+"color": "#8a5a2b"
+},
+"hat": {
+"type": "beret",
+"color": "#457b9d"
+}
+}
+},
+"tiny_baby_bea": {
+"desc": "tiny baby sister or brother, much smaller than everyone",
+"kind": "baby",
+"pool": "gorilla",
+"spec": {
+"name": "tiny_baby_bea",
+"like": "mia",
+"height": 0.62,
+"skin": "#c68a5e",
+"shirt": {
+"style": "tee",
+"color": "#ff9ecb"
+},
+"pants": {
+"style": "long",
+"color": "#343a40"
+},
+"shoes": "#2b2f3a",
+"hair": {
+"from": "nora",
+"index": 0,
+"color": "#e8c46a"
+}
+}
+},
+"tiny_baby_otto": {
+"desc": "tiny baby sister or brother, much smaller than everyone",
+"kind": "baby",
+"pool": "gorilla",
+"spec": {
+"name": "tiny_baby_otto",
+"like": "mia",
+"height": 0.62,
+"skin": "#7b4a2e",
+"shirt": {
+"style": "tee",
+"color": "#9ee493"
+},
+"pants": {
+"style": "long",
+"color": "#2b2d42"
+},
+"shoes": "#1d3557",
+"hair": {
+"from": "skye",
+"index": 0,
+"color": "#d9d9d9"
+}
+}
+},
+"grandpa_gus": {
+"desc": "grandpa, grey hair",
+"kind": "senior",
+"pool": "gorilla",
+"spec": {
+"name": "grandpa_gus",
+"like": "dad",
+"height": 1.04,
+"skin": "#e0b48c",
+"shirt": {
+"style": "sweater",
+"color": "#70e000"
+},
+"pants": {
+"style": "long",
+"color": "#2f3e46"
+},
+"shoes": "#2b2f3a",
+"hair": {
+"from": "ben",
+"index": 0,
+"color": "#d9d9d9"
+},
+"face_hair": {
+"type": "moustache",
+"color": "#5a3a22"
+}
+}
+},
+"grandma_gigi": {
+"desc": "grandma, grey hair",
+"kind": "senior",
+"pool": "gorilla",
+"spec": {
+"name": "grandma_gigi",
+"like": "mom",
+"height": 1.0,
+"skin": "#d9a77a",
+"shirt": {
+"style": "sweater",
+"color": "#2a9d8f"
+},
+"pants": {
+"style": "long",
+"color": "#3d405b"
+},
+"shoes": "#f2f2f2",
+"hair": {
+"from": "mom",
+"index": 0,
+"color": "#d9d9d9"
+}
+}
+},
+"neighbor_mr_pip": {
+"desc": "nosy neighbour, cardigan",
+"kind": "neighbor",
+"pool": "gorilla",
+"spec": {
+"name": "neighbor_mr_pip",
+"like": "dad",
+"height": 1.12,
+"skin": "#e0b48c",
+"shirt": {
+"style": "sweater",
+"color": "#f4a261"
+},
+"pants": {
+"style": "long",
+"color": "#264653"
+},
+"shoes": "#5a3a22",
+"hair": {
+"from": "ben",
+"index": 0,
+"color": "#2b1d14"
+},
+"hat": {
+"type": "flatcap",
+"color": "#8338ec"
+},
+"face_hair": {
+"type": "moustache",
+"color": "#2b1d14"
+}
+}
+},
+"neighbor_ms_dot": {
+"desc": "nosy neighbour, bucket hat",
+"kind": "neighbor",
+"pool": "gorilla",
+"spec": {
+"name": "neighbor_ms_dot",
+"like": "mom",
+"height": 1.08,
+"skin": "#7b4a2e",
+"shirt": {
+"style": "polo",
+"color": "#3a86ff"
+},
+"pants": {
+"style": "long",
+"color": "#5a3e2b"
+},
+"shoes": "#1d3557",
+"hair": {
+"from": "tess",
+"index": 0,
+"color": "#121212"
+},
+"hat": {
+"type": "bucket",
+"color": "#4a4e69"
+}
+}
+},
+"vet_dr_quill": {
+"desc": "vet / doctor, white coat",
+"kind": "neighbor",
+"pool": "gorilla",
+"spec": {
+"name": "vet_dr_quill",
+"like": "dad",
+"height": 1.15,
+"skin": "#e0b48c",
+"shirt": {
+"style": "suit",
+"color": "#f0f0f0",
+"under": "#f0f0f0"
+},
+"pants": {
+"style": "long",
+"color": "#4a4e69"
+},
+"shoes": "#1d3557",
+"hair": {
+"from": "ben",
+"index": 0,
+"color": "#8a5a2b"
+}
+}
+},
+"coach_vic": {
+"desc": "loud sports coach, cap",
+"kind": "neighbor",
+"pool": "gorilla",
+"spec": {
+"name": "coach_vic",
+"like": "dad",
+"height": 1.16,
+"skin": "#f6dcc0",
+"shirt": {
+"style": "hoodie",
+"color": "#70e000"
+},
+"pants": {
+"style": "long",
+"color": "#22223b"
+},
+"shoes": "#1d3557",
+"hair": {
+"from": "kai",
+"index": 0,
+"color": "#2b1d14"
+},
+"hat": {
+"type": "cap",
+"color": "#343a40"
+},
+"face_hair": {
+"type": "moustache",
+"color": "#121212"
+}
+}
+}
+}

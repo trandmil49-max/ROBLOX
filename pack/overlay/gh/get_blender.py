@@ -70,10 +70,15 @@ def main():
                 t.extractall(DEST)
             os.rename(os.path.join(DEST, 'blender-%s-linux-x64' % pin), root)
             print(exe); return
-    vs = versions()
-    if not vs:
+    try: vs = versions()
+    except Exception: vs = []
+    if not vs and not pin:
         sys.exit('could not read the Blender download index')
     if pin:
+        try:                                             # the pinned version is tried by its direct address first
+            pa_ = [int(x) for x in pin.split('.')]
+            vs = [(pa_[0], pa_[1], pa_[2], BASES[0], 'blender-%s-linux-x64.tar.xz' % pin)] + vs
+        except Exception: pass
         vs = [v for v in vs if '%d.%d.%d' % v[:3] == pin] or vs
     # newest patch of each of the newest minor lines
     seen, picks = set(), []
